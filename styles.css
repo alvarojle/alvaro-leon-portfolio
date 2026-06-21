@@ -20,7 +20,7 @@
   --font-mono:  'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
 
   --sidebar-w:  300px;
-  --max-w:      1000px;
+  --max-w:      1200px;
   --transition: 250ms cubic-bezier(0.645, 0.045, 0.355, 1);
 
   --fs-xs:   0.75rem;
@@ -227,8 +227,7 @@ h1, h2, h3 {
 /* ── Main Content ── */
 .main-content {
   margin-left: var(--sidebar-w);
-  padding: 96px 48px 48px;
-  max-width: calc(var(--max-w) + 96px);
+  padding: 96px 64px 48px 48px;
 }
 
 /* ══════════════════════════════
