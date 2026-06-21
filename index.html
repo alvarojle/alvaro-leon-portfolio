@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portafolio de Álvaro Jesús León Estrella — Junior Backend Developer especializado en APIs, ERP, pagos y sistemas en tiempo real. Python, FastAPI, Java, Spring Boot, NestJS, PostgreSQL."
+    />
+    <title>Álvaro León Estrella — Backend Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Saltar al contenido</a>
+
+    <!-- Cursor spotlight (desktop) -->
+    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+    <!-- ═══ Mobile Header ═══ -->
+    <header class="mobile-header">
+      <a class="mobile-brand" href="#hero">AL</a>
+      <button class="hamburger" id="menuToggle" aria-label="Menú de navegación" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+      <a href="#hero"><span class="nav-number">01.</span>Inicio</a>
+      <a href="#about"><span class="nav-number">02.</span>Perfil</a>
+      <a href="#experience"><span class="nav-number">03.</span>Experiencia</a>
+      <a href="#projects"><span class="nav-number">04.</span>Proyectos</a>
+      <a href="#stack"><span class="nav-number">05.</span>Stack</a>
+      <a href="#education"><span class="nav-number">06.</span>Formación</a>
+      <a href="#contact"><span class="nav-number">07.</span>Contacto</a>
+    </nav>
+
+    <!-- ═══ Layout ═══ -->
+    <div class="layout">
+      <!-- ── Sidebar (desktop) ── -->
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-identity">
+            <a class="sidebar-name" href="#hero">Álvaro León<br />Estrella</a>
+            <p class="sidebar-title">Junior Backend Developer</p>
+            <p class="sidebar-tagline">
+              Construyo APIs, servicios e integraciones para productos que viven en producción.
+            </p>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Navegación principal">
+            <a href="#about" data-section="about">Perfil</a>
+            <a href="#experience" data-section="experience">Experiencia</a>
+            <a href="#projects" data-section="projects">Proyectos</a>
+            <a href="#stack" data-section="stack">Stack</a>
+            <a href="#education" data-section="education">Formación</a>
+            <a href="#contact" data-section="contact">Contacto</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-social" aria-label="Redes sociales">
+          <!-- GitHub -->
+          <a href="https://github.com/aleonestrella" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/aleonestrella/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+          </a>
+          <!-- Email -->
+          <a href="mailto:leonalvaro411@gmail.com" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/><path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ── Main Content ── -->
+      <main class="main-content" id="content">
+
+        <!-- ═══ HERO ═══ -->
+        <section class="section" id="hero">
+          <span class="hero-greeting reveal">Hola, mi nombre es</span>
+          <h1 class="hero-name reveal">Álvaro León Estrella.</h1>
+          <h2 class="hero-subtitle reveal">Backend para producción real.</h2>
+          <p class="hero-description reveal">
+            Junior Backend Developer enfocado en
+            <strong style="color: var(--lightest)">APIs, sistemas transaccionales, ERP, pagos</strong>
+            y datos en tiempo real. Actualmente construyendo servicios en
+            <a href="https://www.linkedin.com/in/aleonestrella/" target="_blank" rel="noopener noreferrer">GATO / Contigo</a>.
+          </p>
+
+          <div class="terminal-block reveal">
+            <div class="terminal-bar">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span>~/alvaro — api-response</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <span class="t-prompt">$</span> <span class="t-cmd">curl</span> <span class="t-value">api.alvaro.dev/profile</span><br /><br />
+              <span class="t-brace">{</span><br />
+              &nbsp;&nbsp;<span class="t-key">"rol"</span>: <span class="t-string">"Junior Backend Developer"</span>,<br />
+              &nbsp;&nbsp;<span class="t-key">"stack"</span>: <span class="t-string">"FastAPI · Spring Boot · NestJS"</span>,<br />
+              &nbsp;&nbsp;<span class="t-key">"db"</span>: <span class="t-string">"PostgreSQL · Redis"</span>,<br />
+              &nbsp;&nbsp;<span class="t-key">"foco"</span>: <span class="t-string">"APIs · ERP · Pagos · Real-time"</span>,<br />
+              &nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-string">"200 OK"</span><span class="terminal-cursor"></span><br />
+              <span class="t-brace">}</span>
+            </div>
+          </div>
+
+          <a class="cta-button reveal" href="#projects">Ver mis proyectos →</a>
+        </section>
+
+        <!-- ═══ ABOUT ═══ -->
+        <section class="section" id="about">
+          <h2 class="section-label reveal" data-number="01.">Perfil</h2>
+
+          <div class="about-content">
+            <div class="about-text reveal">
+              <p>
+                Soy un desarrollador backend que construye servicios manteniendo cerca tres preguntas:
+                <strong style="color: var(--lightest)">qué regla de negocio se protege</strong>,
+                qué contrato consume el frontend, y qué puede fallar cuando el sistema ya está en producción.
+              </p>
+              <p>
+                He trabajado en productos con datos deportivos en vivo, ERP contable,
+                suscripciones, pasarelas de pago, notificaciones, automatización por
+                WhatsApp, dashboards y aplicaciones móviles. Mi punto fuerte es convertir
+                requerimientos dispersos en endpoints, modelos, jobs, pruebas y despliegues
+                que se puedan mantener.
+              </p>
+              <p>
+                Actualmente estudio <strong style="color: var(--lightest)">Ingeniería de Sistemas</strong>
+                en la Universidad Nacional Tecnológica de Lima Sur, y trabajo a tiempo completo en
+                <a href="#">GATO / Contigo</a> donde participo en múltiples productos simultáneos.
+              </p>
+
+              <ul class="skills-grid">
+                <li>Python / FastAPI</li>
+                <li>Java / Spring Boot</li>
+                <li>TypeScript / NestJS</li>
+                <li>PostgreSQL / Redis</li>
+                <li>Docker / CI-CD</li>
+                <li>WebSockets / REST</li>
+                <li>SQLAlchemy / Alembic</li>
+                <li>Prisma / TypeORM</li>
+              </ul>
+            </div>
+
+            <div class="about-stats reveal">
+              <div class="stat-item">
+                <span class="stat-label">Área</span>
+                <span class="stat-value">Backend & Integraciones</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Lenguajes</span>
+                <span class="stat-value">Python, Java, TypeScript</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Infra</span>
+                <span class="stat-value">Docker, Redis, PostgreSQL</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Producto</span>
+                <span class="stat-value">SaaS, ERP, Pagos, Mobile</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Inglés</span>
+                <span class="stat-value">B2 — Documentación & comunicación</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ EXPERIENCE ═══ -->
+        <section class="section" id="experience">
+          <h2 class="section-label reveal" data-number="02.">Experiencia</h2>
+
+          <div class="experience-list">
+            <div class="experience-item reveal">
+              <span class="experience-date">sep 2025 —<br />presente</span>
+              <div>
+                <h3 class="experience-role">Junior Backend Developer · <span class="company">GATO / Contigo</span></h3>
+                <p class="experience-desc">
+                  Desarrollo y mantenimiento de APIs REST y WebSocket en FastAPI y NestJS para productos
+                  móviles/web de deportes, reciclaje, mascotas y automatización conversacional.
+                  Implementación de módulos de predicciones, favoritos, rankings, estadísticas,
+                  notificaciones push, autenticación, recompensas, productos, órdenes, publicaciones
+                  y gestión de perfiles. Optimización de flujos en tiempo real y endurecimiento de
+                  pipelines de migración y sincronización.
+                </p>
+                <ul class="experience-tags">
+                  <li>FastAPI</li>
+                  <li>NestJS</li>
+                  <li>Spring Boot</li>
+                  <li>PostgreSQL</li>
+                  <li>Redis</li>
+                  <li>Docker</li>
+                  <li>WebSockets</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="experience-item reveal">
+              <span class="experience-date">dic 2025 —<br />presente</span>
+              <div>
+                <h3 class="experience-role">ERP & Payment Integrations · <span class="company">Contigo</span></h3>
+                <p class="experience-desc">
+                  Participación en la evolución del negocio ERP Contigo: core contable en Spring Boot,
+                  RBAC por tenant, dashboards financieros, pasarela de pagos hexagonal con Mercado Pago,
+                  suscripciones recurrentes, checkout, webhooks, emails transaccionales, landing comercial
+                  en React y cliente administrativo en Angular. Endurecimiento de producción y documentación técnica.
+                </p>
+                <ul class="experience-tags">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>FastAPI</li>
+                  <li>Angular</li>
+                  <li>React</li>
+                  <li>Mercado Pago</li>
+                  <li>RBAC</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="experience-item reveal">
+              <span class="experience-date">ene 2025 —<br />ago 2025</span>
+              <div>
+                <h3 class="experience-role">Trainee Backend Developer · <span class="company">GATO</span></h3>
+                <p class="experience-desc">
+                  Construcción de endpoints REST, modelos, schemas, migraciones, integraciones de pago,
+                  módulos de preguntas/propuestas, productos, publicaciones, órdenes, WebSockets y
+                  primeros flujos móviles. Base en Python + FastAPI + PostgreSQL + SQLAlchemy/Alembic.
+                </p>
+                <ul class="experience-tags">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>SQLAlchemy</li>
+                  <li>PostgreSQL</li>
+                  <li>Alembic</li>
+                  <li>NestJS</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ PROJECTS ═══ -->
+        <section class="section" id="projects">
+          <div class="projects-heading reveal">
+            <h2>Proyectos</h2>
+            <div class="filters" aria-label="Filtrar proyectos">
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+              <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">Backend</button>
+              <button class="filter-btn" type="button" data-filter="erp" aria-pressed="false">ERP</button>
+              <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card reveal" data-category="backend">
+              <div class="project-icon">{ }</div>
+              <h3 class="project-title">Global Scores Backend</h3>
+              <p class="project-desc">
+                APIs de fútbol en vivo con predicciones, favoritos, notificaciones,
+                WebSockets, i18n, migraciones masivas, caches y jobs de sincronización.
+              </p>
+              <ul class="project-highlights">
+                <li>Endurecimiento de live scores, lineups y eventos</li>
+                <li>Pipeline de migración con locks, retries y recuperación</li>
+                <li>Endpoints para stats, rankings, ligas y jugadores</li>
+              </ul>
+              <ul class="project-tech">
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+                <li>WebSockets</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="erp backend">
+              <div class="project-icon">⛁</div>
+              <h3 class="project-title">Accounting Core Service</h3>
+              <p class="project-desc">
+                Core contable con usuarios, empresas, roles, permisos, reportes,
+                documentos, vouchers, productos, emails y dashboards financieros.
+              </p>
+              <ul class="project-highlights">
+                <li>RBAC por empresa y reglas de autorización</li>
+                <li>Reportes SQL/JDBC y exportaciones Excel</li>
+                <li>Onboarding, suscripciones y correos transaccionales</li>
+              </ul>
+              <ul class="project-tech">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>PostgreSQL</li>
+                <li>SQL</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="erp backend">
+              <div class="project-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
+              <h3 class="project-title">Payment Gateway</h3>
+              <p class="project-desc">
+                Pasarela hexagonal para checkout público, suscripciones recurrentes,
+                planes gratuitos, trials, renovaciones, cancelaciones y webhooks.
+              </p>
+              <ul class="project-highlights">
+                <li>Integración Mercado Pago y catálogo comercial</li>
+                <li>Contratos públicos, tenant API keys e idempotencia</li>
+                <li>Pruebas contractuales y smoke release</li>
+              </ul>
+              <ul class="project-tech">
+                <li>FastAPI</li>
+                <li>Mercado Pago</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="backend mobile">
+              <div class="project-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18.5c-2.5 0-4.5-1.3-4.5-3 0-1 .6-2.2 2-3.2.7-.5 1.5-.8 2.5-.8s1.8.3 2.5.8c1.4 1 2 2.2 2 3.2 0 1.7-2 3-4.5 3ZM6.5 11c-1.1 0-2-.9-2-2.2 0-1.3.9-2.3 2-2.3s2 1 2 2.3c0 1.3-.9 2.2-2 2.2Zm4-3.5c-1.1 0-2-.9-2-2.2C8.5 4 9.4 3 10.5 3s2 1 2 2.3c0 1.3-.9 2.2-2 2.2Zm3 0c-1.1 0-2-.9-2-2.2C11.5 4 12.4 3 13.5 3s2 1 2 2.3c0 1.3-.9 2.2-2 2.2Zm4 3.5c-1.1 0-2-.9-2-2.2 0-1.3.9-2.3 2-2.3s2 1 2 2.3c0 1.3-.9 2.2-2 2.2Z"/></svg></div>
+              <h3 class="project-title">Pet Patrol</h3>
+              <p class="project-desc">
+                Backend y apoyo mobile para productos, publicaciones, órdenes,
+                pagos, Cloudinary, WebSockets, comunidad y experiencia de carrito.
+              </p>
+              <ul class="project-highlights">
+                <li>CRUD de productos con imágenes y exportaciones</li>
+                <li>Posts, likes, comentarios, reportes y filtros</li>
+                <li>Mercado Pago embebido en backend y app móvil</li>
+              </ul>
+              <ul class="project-tech">
+                <li>NestJS</li>
+                <li>Prisma</li>
+                <li>React Native</li>
+                <li>WebSockets</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="backend">
+              <div class="project-icon">♻</div>
+              <h3 class="project-title">EsBueno Backend</h3>
+              <p class="project-desc">
+                Sistema de reciclaje con autenticación, recompensas, mascotas,
+                notificaciones, n8n, seeders y normalización de cálculos ecológicos.
+              </p>
+              <ul class="project-highlights">
+                <li>Magic links, perfiles y validaciones de usuario</li>
+                <li>Recompensas, redenciones e historial</li>
+                <li>Notificaciones por email y trazabilidad</li>
+              </ul>
+              <ul class="project-tech">
+                <li>NestJS</li>
+                <li>Prisma</li>
+                <li>PostgreSQL</li>
+                <li>n8n</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="backend">
+              <div class="project-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Zm0 14H5.2L4 17.2V4h16v12Z"/></svg></div>
+              <h3 class="project-title">DeckUp</h3>
+              <p class="project-desc">
+                Ecosistema de automatización WhatsApp para onboarding, perfiles,
+                discovery, fotos, moderación, panel admin y tips generados con IA.
+              </p>
+              <ul class="project-highlights">
+                <li>Flujos conversacionales con outbox y worker</li>
+                <li>Media, perfiles, matching y búsqueda premium</li>
+                <li>Compose de servidor, demos y pruebas E2E locales</li>
+              </ul>
+              <ul class="project-tech">
+                <li>FastAPI</li>
+                <li>WhatsApp API</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="erp">
+              <div class="project-icon">🖥</div>
+              <h3 class="project-title">Contabilidad Client & Contigo Landing</h3>
+              <p class="project-desc">
+                Flujos visuales para pricing, checkout, onboarding, renovaciones,
+                gestión de plan, validaciones de tarjeta y estados de suscripción.
+              </p>
+              <ul class="project-highlights">
+                <li>Checkout recurrente y formularios Mercado Pago</li>
+                <li>UX para planes gratuitos, QA y renovaciones</li>
+                <li>Configuración productiva y corrección de CORS/envs</li>
+              </ul>
+              <ul class="project-tech">
+                <li>Angular</li>
+                <li>React</li>
+                <li>Mercado Pago</li>
+                <li>TypeScript</li>
+              </ul>
+            </article>
+
+            <article class="project-card reveal" data-category="backend">
+              <div class="project-icon">▶</div>
+              <h3 class="project-title">Relistart Backend</h3>
+              <p class="project-desc">
+                APIs para preguntas, respuestas, propuestas, cupones, usuarios,
+                gráficos, uploads e integración con Mercado Pago durante la etapa trainee.
+              </p>
+              <ul class="project-highlights">
+                <li>Schemas Pydantic y modelos SQLAlchemy</li>
+                <li>Migraciones Alembic y rutas versionadas</li>
+                <li>Ajustes de validación, payloads y despliegue</li>
+              </ul>
+              <ul class="project-tech">
+                <li>FastAPI</li>
+                <li>SQLAlchemy</li>
+                <li>Alembic</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═══ STACK ═══ -->
+        <section class="section" id="stack">
+          <h2 class="section-label reveal" data-number="03.">Stack Técnico</h2>
+
+          <div class="stack-categories reveal">
+            <div class="stack-category">
+              <h3>Lenguajes</h3>
+              <div class="stack-items">
+                <span>Python</span>
+                <span>Java</span>
+                <span>TypeScript</span>
+                <span>JavaScript</span>
+                <span>SQL</span>
+              </div>
+            </div>
+            <div class="stack-category">
+              <h3>Frameworks & Librerías</h3>
+              <div class="stack-items">
+                <span>FastAPI</span>
+                <span>Spring Boot</span>
+                <span>NestJS</span>
+                <span>SQLAlchemy</span>
+                <span>Alembic</span>
+                <span>Prisma</span>
+                <span>TypeORM</span>
+                <span>Angular</span>
+                <span>React</span>
+                <span>React Native</span>
+              </div>
+            </div>
+            <div class="stack-category">
+              <h3>Bases de Datos & Cache</h3>
+              <div class="stack-items">
+                <span>PostgreSQL</span>
+                <span>Redis</span>
+              </div>
+            </div>
+            <div class="stack-category">
+              <h3>Infraestructura & Herramientas</h3>
+              <div class="stack-items">
+                <span>Docker</span>
+                <span>Git</span>
+                <span>WebSockets</span>
+                <span>REST APIs</span>
+                <span>Mercado Pago</span>
+                <span>n8n</span>
+                <span>WhatsApp API</span>
+                <span>Cloudinary</span>
+                <span>Expo</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ EDUCATION ═══ -->
+        <section class="section" id="education">
+          <h2 class="section-label reveal" data-number="04.">Formación</h2>
+
+          <div class="education-list">
+            <div class="education-item reveal">
+              <span class="education-badge">Actual</span>
+              <div>
+                <h3 class="education-name">Ingeniería de Sistemas</h3>
+                <p class="education-detail">Universidad Nacional Tecnológica de Lima Sur</p>
+              </div>
+            </div>
+            <div class="education-item reveal">
+              <span class="education-badge">B2</span>
+              <div>
+                <h3 class="education-name">Inglés</h3>
+                <p class="education-detail">Competencia B2 aplicada a documentación técnica, issues y comunicación profesional.</p>
+              </div>
+            </div>
+            <div class="education-item reveal">
+              <span class="education-badge">Práctica</span>
+              <div>
+                <h3 class="education-name">Aprendizaje por producto</h3>
+                <p class="education-detail">Experiencia directa en repos reales, producción, revisiones, despliegues y corrección de fallos.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ CONTACT ═══ -->
+        <section class="section contact-section" id="contact">
+          <span class="contact-overline reveal">05. ¿Qué sigue?</span>
+          <h2 class="reveal">Hablemos</h2>
+          <p class="reveal">
+            Estoy abierto a oportunidades donde pueda seguir creciendo como backend developer
+            en sistemas transaccionales, plataformas SaaS, integraciones de pago,
+            arquitectura de APIs y productos con alta exigencia operativa.
+          </p>
+          <div class="contact-actions reveal">
+            <a class="cta-button" href="mailto:leonalvaro411@gmail.com">Enviar email</a>
+            <button class="cta-button" type="button" id="copyEmail">Copiar email</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Diseñado y construido por
+          <a href="https://www.linkedin.com/in/aleonestrella/" target="_blank" rel="noopener noreferrer">Álvaro León Estrella</a>
+        </p>
+      </footer>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" id="toast">Email copiado al portapapeles</div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
