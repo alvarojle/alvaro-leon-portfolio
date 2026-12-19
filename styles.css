@@ -684,10 +684,29 @@ img { display: block; max-width: 100%; }
 }
 .credential-card:nth-child(n + 4) { grid-column: span 3; }
 .credential-issuer {
-  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
   color: var(--blue-dark);
   font-size: .8rem;
   font-weight: 700;
+}
+.credential-issuer img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 330ms var(--arrive);
+}
+[data-full-motion] .credential-card:focus-within .credential-issuer img {
+  transform: translateY(-3px) scale(1.06);
+}
+@media (hover: hover) {
+  [data-full-motion] .credential-card:hover .credential-issuer img {
+    transform: translateY(-3px) scale(1.06);
+  }
 }
 .credential-card .education-name {
   font: 400 clamp(1.8rem, 2.65vw, 2.35rem)/1.06 var(--serif);
