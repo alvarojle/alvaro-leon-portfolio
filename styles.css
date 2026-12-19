@@ -665,7 +665,9 @@ img { display: block; max-width: 100%; }
 .experience-heading { display: flex; align-items: center; gap: 11px; }
 .experience-role { font-size: 1.16rem; line-height: 1.35; }
 .company { color: var(--blue-dark); }
-.experience-desc { padding-inline-start: 1.05em; margin-top: 12px; max-width: 68ch; color: var(--muted); }
+.experience-summary, .experience-desc { max-width: 68ch; color: var(--muted); }
+.experience-summary { margin-top: 12px; }
+.experience-desc { padding-inline-start: 1.05em; margin-top: 8px; }
 .experience-desc li + li { margin-top: 6px; }
 .experience-desc li::marker { color: var(--blue); }
 
