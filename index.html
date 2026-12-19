@@ -16,8 +16,8 @@
       rel="stylesheet"
     />
 
-    <link rel="icon" href="./favicon.ico?v=emblema" sizes="16x16 32x32 48x48" />
-    <link rel="apple-touch-icon" href="./assets/monograma-ajle.png" />
+    <link rel="icon" href="./favicon.ico?v=estrella" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="./assets/alvaro-marca.png" />
     <link rel="stylesheet" href="./vendor/lenis.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -27,7 +27,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#hero">
-          <img src="./assets/monograma-ajle.png" width="35" height="35" alt="" />
+          <img src="./assets/alvaro-marca.png" width="35" height="35" alt="" />
           <span>Alvaro Leon Estrella</span>
         </a>
         <nav class="site-nav" aria-label="Navegación principal">
@@ -67,14 +67,30 @@
             <a class="text-link" href="https://www.linkedin.com/in/aleonestrella/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="hero-index" aria-label="Áreas de trabajo">
-          <p class="index-title">Áreas de trabajo</p>
-          <ul>
-            <li><a href="#projects">APIs y pagos <span aria-hidden="true">↘</span></a></li>
-            <li><a href="#experience">Backend en tiempo real <span aria-hidden="true">↘</span></a></li>
-            <li><a href="#about">Operaciones técnicas <span aria-hidden="true">↘</span></a></li>
-          </ul>
-        </aside>
+        <div class="hero-details">
+          <figure class="terminal-block" aria-labelledby="technical-profile">
+            <figcaption class="terminal-bar" id="technical-profile">
+              <span class="terminal-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>perfil.json</span>
+            </figcaption>
+            <pre class="terminal-body"><code>{
+  <span class="t-key">"backend"</span>: <span class="t-value">["FastAPI", "NestJS", "Spring Boot"]</span>,
+  <span class="t-key">"datos"</span>: <span class="t-value">["PostgreSQL", "Redis"]</span>,
+  <span class="t-key">"pagos"</span>: <span class="t-value">"Mercado Pago y suscripciones ERP"</span>,
+  <span class="t-key">"infra"</span>: <span class="t-value">"Linux · Docker · Cloudflare Zero Trust"</span>,
+  <span class="t-key">"ia"</span>: <span class="t-value">"Google Vertex AI"</span>,
+  <span class="t-key">"operaciones"</span>: <span class="t-value">"Automatización técnica en GATO"</span>
+}</code></pre>
+          </figure>
+          <aside class="hero-index" aria-label="Áreas de trabajo">
+            <p class="index-title">Áreas de trabajo</p>
+            <ul>
+              <li><a href="#projects">APIs y pagos <span aria-hidden="true">↘</span></a></li>
+              <li><a href="#experience">Backend en tiempo real <span aria-hidden="true">↘</span></a></li>
+              <li><a href="#about">Operaciones técnicas <span aria-hidden="true">↘</span></a></li>
+            </ul>
+          </aside>
+        </div>
       </section>
 
       <!-- ═══ PROJECTS ═══ -->
@@ -572,7 +588,7 @@
 
     <footer class="footer">
       <a class="brand" href="#hero" aria-label="Alvaro Leon Estrella, volver al inicio">
-        <img src="./assets/monograma-ajle.png" width="29" height="29" alt="" />
+        <img src="./assets/alvaro-marca.png" width="29" height="29" alt="" />
         <span>Alvaro Leon Estrella</span>
       </a>
       <div class="footer-links">
