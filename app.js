@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   Álvaro León Estrella — Portfolio JS
+   Alvaro Leon Estrella — Portfolio JS
    Scroll spy, reveal animations, cursor spotlight,
    project filters, mobile menu, copy email
    ═══════════════════════════════════════════════════ */
@@ -47,44 +47,24 @@
   // ══════════════════════════════
   // 2. REVEAL ON SCROLL
   // ══════════════════════════════
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion) {
-    // Immediately reveal all if user prefers reduced motion
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Stagger siblings slightly
-            const el = entry.target;
-            const parent = el.parentElement;
-            const siblings = parent ? Array.from(parent.querySelectorAll(':scope > .reveal')) : [el];
-            const idx = siblings.indexOf(el);
-            const delay = Math.min(idx * 80, 400);
-
-            setTimeout(() => {
-              el.classList.add('is-visible');
-            }, delay);
-
-            revealObserver.unobserve(el);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
-
-    revealEls.forEach((el) => revealObserver.observe(el));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('is-visible');
+        revealObserver.unobserve(target);
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top >= window.innerHeight) revealObserver.observe(el);
+    });
   }
 
   // ══════════════════════════════
   // 3. CURSOR SPOTLIGHT (desktop)
   // ══════════════════════════════
-  if (spotlight && !prefersReducedMotion && window.innerWidth > 768) {
+  if (spotlight && !reducedMotion.matches && window.innerWidth > 768) {
     document.addEventListener('mousemove', (e) => {
       spotlight.style.background =
         `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(29, 78, 216, 0.07), transparent 80%)`;
@@ -156,20 +136,62 @@
   }
 
   // ══════════════════════════════
-  // 7. SMOOTH SCROLL FOR ANCHOR LINKS
+  // 7. SMOOTH MOUSE-WHEEL SCROLL
   // ══════════════════════════════
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href');
-      if (href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Update URL without jumping
-        history.pushState(null, '', href);
-      }
-    });
-  });
+  const finePointer = window.matchMedia('(pointer: fine)');
+  let wheelFrame = 0;
+  let wheelPosition = 0;
+  let wheelTarget = 0;
+  let previousFrameTime = 0;
+
+  function stopWheelScroll() {
+    cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
+    previousFrameTime = 0;
+  }
+
+  function animateWheel(time) {
+    const elapsed = previousFrameTime ? Math.min(time - previousFrameTime, 50) : 16;
+    previousFrameTime = time;
+    wheelPosition += (wheelTarget - wheelPosition) * (1 - Math.exp(-elapsed / 65));
+    if (Math.abs(wheelTarget - wheelPosition) < 1) {
+      window.scrollTo({ top: wheelTarget, behavior: 'instant' });
+      stopWheelScroll();
+      return;
+    }
+    window.scrollTo({ top: wheelPosition, behavior: 'instant' });
+    wheelFrame = requestAnimationFrame(animateWheel);
+  }
+
+  window.addEventListener('wheel', (event) => {
+    const { deltaMode, deltaX, deltaY } = event;
+    const preciseGesture = deltaMode === 0 && (Math.abs(deltaY) < 50 || !Number.isInteger(deltaY));
+    if (
+      !event.cancelable || event.defaultPrevented || reducedMotion.matches || !finePointer.matches ||
+      event.ctrlKey || event.shiftKey || Math.abs(deltaX) >= Math.abs(deltaY) || preciseGesture ||
+      mobileNav?.classList.contains('is-open') || event.target.closest?.('input, textarea, select')
+    ) {
+      stopWheelScroll();
+      return;
+    }
+
+    if (!wheelFrame) wheelPosition = wheelTarget = window.scrollY;
+
+    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let distance = deltaY;
+    if (deltaMode === 1) distance *= 32;
+    if (deltaMode === 2) distance *= window.innerHeight;
+
+    if ((wheelTarget - wheelPosition) * distance < 0) wheelTarget = wheelPosition;
+    wheelTarget = Math.max(0, Math.min(max, wheelTarget + distance));
+    event.preventDefault();
+    if (!wheelFrame) wheelFrame = requestAnimationFrame(animateWheel);
+  }, { passive: false });
+
+  window.addEventListener('keydown', stopWheelScroll);
+  window.addEventListener('pointerdown', stopWheelScroll);
+  window.addEventListener('hashchange', stopWheelScroll);
+  window.addEventListener('resize', stopWheelScroll);
+  reducedMotion.addEventListener('change', stopWheelScroll);
 
 })();

@@ -39,6 +39,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -67,6 +72,17 @@ a:hover, a:focus-visible {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+a[href^="https://"]:hover,
+a[href^="https://"]:focus-visible {
+  color: var(--lightest);
+  text-decoration: none;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
 }
 
 img { display: block; max-width: 100%; }
@@ -268,15 +284,18 @@ h1, h2, h3 {
 }
 
 /* ── Reveal Animation ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+.reveal.is-visible {
+  animation: reveal-content 360ms cubic-bezier(.23, 1, .32, 1);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes reveal-content {
+  from { opacity: .85; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal.is-visible { animation: none; }
 }
 
 /* ══════════════════════════════
@@ -531,7 +550,10 @@ h1, h2, h3 {
   font-size: var(--fs-md);
   line-height: 1.7;
   margin-bottom: 14px;
+  padding-inline-start: 1.1em;
 }
+
+.experience-desc li + li { margin-top: 6px; }
 
 .experience-tags {
   display: flex;
@@ -634,8 +656,6 @@ h1, h2, h3 {
 
 .portfolio-link {
   color: var(--green);
-  text-underline-offset: 3px;
-  text-decoration: underline;
 }
 
 .project-card.is-hidden {
@@ -758,9 +778,14 @@ h1, h2, h3 {
   gap: 0;
 }
 
+.education-group-title {
+  margin: 32px 0 8px;
+  font-size: var(--fs-xl);
+}
+
 .education-item {
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 128px minmax(0, 1fr);
   gap: 24px;
   padding: 20px;
   border-radius: 6px;
@@ -790,6 +815,15 @@ h1, h2, h3 {
 .education-detail {
   color: var(--slate);
   font-size: var(--fs-md);
+}
+
+.education-date { color: var(--slate-light); }
+
+.language-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
 }
 
 /* ══════════════════════════════
