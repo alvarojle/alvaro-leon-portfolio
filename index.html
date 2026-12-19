@@ -16,10 +16,10 @@
       rel="stylesheet"
     />
 
-    <link rel="icon" href="./favicon.ico?v=al" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="./favicon.ico?v=paleta" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="./assets/alvaro-marca.png" />
     <link rel="stylesheet" href="./vendor/lenis.css" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=movimiento" />
   </head>
   <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
@@ -67,6 +67,9 @@
             <a class="text-link" href="https://www.linkedin.com/in/aleonestrella/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/alvarojle" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
+          <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Animaciones en este sitio" hidden>
+            Animaciones <span aria-hidden="true">desactivadas</span>
+          </button>
         </div>
         <div class="hero-details">
           <figure class="terminal-block" aria-labelledby="technical-profile">
@@ -142,6 +145,7 @@
                 <li><strong>Contigo ERP</strong><span>Activa la suscripción para gestionarla desde el panel</span></li>
               </ol>
               <button class="flow-replay" type="button" hidden>Reproducir flujo <span aria-hidden="true">↻</span></button>
+              <p class="visually-hidden" id="flowStatus" role="status"></p>
             </figure>
           </article>
 
@@ -607,6 +611,6 @@
 
     <div class="toast" role="status" aria-live="polite" id="toast">Email copiado al portapapeles</div>
     <script src="./vendor/lenis.min.js" defer></script>
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=movimiento" defer></script>
   </body>
 </html>
