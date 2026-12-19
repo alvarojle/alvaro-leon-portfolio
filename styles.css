@@ -361,20 +361,8 @@ h1, h2, h3 {
   color: var(--slate);
 }
 
-.terminal-body .t-prompt {
-  color: var(--green);
-}
-
-.terminal-body .t-cmd {
-  color: var(--lightest);
-}
-
 .terminal-body .t-key {
   color: var(--green);
-}
-
-.terminal-body .t-value {
-  color: var(--slate-light);
 }
 
 .terminal-body .t-string {
@@ -383,21 +371,6 @@ h1, h2, h3 {
 
 .terminal-body .t-brace {
   color: var(--slate);
-}
-
-.terminal-cursor {
-  display: inline-block;
-  width: 8px;
-  height: 16px;
-  background: var(--green);
-  margin-left: 2px;
-  animation: blink 1.1s step-end infinite;
-  vertical-align: text-bottom;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 /* ── CTA Button ── */
@@ -647,6 +620,22 @@ h1, h2, h3 {
   background: var(--navy-card);
   transform: translateY(-4px);
   box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+}
+
+.project-card-featured {
+  grid-column: 1 / -1;
+  border-color: rgba(100, 255, 218, 0.18);
+}
+
+.project-card-featured .portfolio-link {
+  align-self: flex-start;
+  margin-top: 18px;
+}
+
+.portfolio-link {
+  color: var(--green);
+  text-underline-offset: 3px;
+  text-decoration: underline;
 }
 
 .project-card.is-hidden {
