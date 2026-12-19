@@ -311,7 +311,7 @@ img { display: block; max-width: 100%; }
 }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); overflow-anchor: none; }
-.project-card {
+.project-card, .credential-card {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -322,7 +322,7 @@ img { display: block; max-width: 100%; }
   padding: clamp(22px, 3.5vw, 44px);
   min-width: 0;
 }
-.project-card::before, .experience-item::after {
+.project-card::before, .credential-card::before, .experience-item::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -335,9 +335,11 @@ img { display: block; max-width: 100%; }
   transition: opacity 400ms var(--arrive);
 }
 .project-card:focus-within::before,
+.credential-card:focus-within::before,
 .experience-item.is-current::after { opacity: 1; }
 @media (hover: hover) {
-  .project-card:not(.filter-exit):hover::before { opacity: .9; }
+  .project-card:not(.filter-exit):hover::before,
+  .credential-card:hover::before { opacity: .9; }
 }
 .filter-exit {
   position: absolute;
@@ -670,6 +672,59 @@ img { display: block; max-width: 100%; }
 .education-name { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
 .education-detail { font-size: .88rem; margin-top: 3px; color: var(--muted); }
 .education-date { font-weight: 600; }
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+.credential-card {
+  grid-column: span 2;
+  align-items: flex-start;
+  padding: clamp(18px, 2.35vw, 32px);
+}
+.credential-card:nth-child(n + 4) { grid-column: span 3; }
+.credential-issuer {
+  margin-bottom: 8px;
+  color: var(--blue-dark);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.credential-card .education-name {
+  font: 400 clamp(1.8rem, 2.65vw, 2.35rem)/1.06 var(--serif);
+}
+.credential-date {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 600;
+}
+.credential-card .education-detail { margin-block: 10px 15px; }
+.credential-card .education-detail:last-child { margin-bottom: 0; }
+.credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding: 5px 10px;
+  border: 1px solid #d6dcec;
+  border-radius: 6px;
+  background: #fbfcffb3;
+  font-size: .8rem;
+  transition: background-color 200ms var(--arrive), border-color 200ms var(--arrive);
+}
+.credential-link span:first-child { margin-left: 0; }
+.credential-link:hover, .credential-link:focus-visible {
+  background: #eaeafa;
+  border-color: #aab5d7;
+}
+@media (max-width: 970px) {
+  .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .credential-card, .credential-card:nth-child(n + 4) { grid-column: auto; }
+  .credential-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 610px) {
+  .credential-grid { grid-template-columns: 1fr; }
+}
 .language-list { display: flex; flex-wrap: wrap; list-style: none; gap: 8px 22px; padding: 0; }
 
 .contact-section {

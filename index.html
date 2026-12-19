@@ -19,7 +19,7 @@
     <link rel="icon" href="./favicon.ico?v=paleta" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="./assets/alvaro-marca.png" />
     <link rel="stylesheet" href="./vendor/lenis.css" />
-    <link rel="stylesheet" href="./styles.css?v=acabado" />
+    <link rel="stylesheet" href="./styles.css?v=credenciales" />
   </head>
   <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
@@ -534,42 +534,46 @@
         </div>
 
         <h3 class="education-group-title">Licencias y certificaciones</h3>
-        <div class="education-list" id="credentials">
-          <div class="education-item">
-            <span class="education-badge">HackerRank</span>
-            <div>
-              <h4 class="education-name"><a class="portfolio-link" href="https://www.hackerrank.com/certificates/9d4499adb4c2" target="_blank" rel="noopener noreferrer">SQL (Advanced) <span aria-hidden="true">↗</span></a></h4>
-              <p class="education-detail"><span class="education-date">Dic. 2026</span> · Evaluación de SQL avanzado con optimización de consultas, índices y funciones de ventana.</p>
-            </div>
-          </div>
-          <div class="education-item">
-            <span class="education-badge">AWS</span>
-            <div>
-              <h4 class="education-name"><a class="portfolio-link" href="https://www.credly.com/badges/08423e82-e366-48ac-80bf-7970c70e352e/public_url" target="_blank" rel="noopener noreferrer">AWS Serverless Demonstrated <span aria-hidden="true">↗</span></a></h4>
-              <p class="education-detail"><span class="education-date">Dic. 2026 · Vence en dic. 2027</span> · Microcredencial práctica de Amazon Web Services para el diagnóstico de aplicaciones serverless.</p>
-            </div>
-          </div>
-          <div class="education-item">
-            <span class="education-badge">HubSpot Academy</span>
-            <div>
-              <h4 class="education-name"><a class="portfolio-link" href="https://app.hubspot.com/academy/achievements/xm55yn5y/en/1/alvaro-leon/hubspot-sales-hub-software-certified" target="_blank" rel="noopener noreferrer">HubSpot Sales Hub Software Certified <span aria-hidden="true">↗</span></a></h4>
-              <p class="education-detail"><span class="education-date">Oct. 2026 · Vence en nov. 2027</span> · Certificación en las herramientas de ventas y gestión comercial de HubSpot Sales Hub.</p>
-            </div>
-          </div>
-          <div class="education-item">
-            <span class="education-badge">Mercado Pago Developers</span>
-            <div>
-              <h4 class="education-name">Checkout Pro</h4>
-              <p class="education-detail"><span class="education-date">Oct. 2026</span> · Certificado de aprobación del módulo de integración de Checkout Pro.</p>
-            </div>
-          </div>
-          <div class="education-item">
-            <span class="education-badge">Cambridge</span>
-            <div>
-              <h4 class="education-name">B2 First</h4>
-              <p class="education-detail"><span class="education-date">Oct. 2023</span> · Certificación de inglés de nivel B2 de Cambridge University Press &amp; Assessment.</p>
-            </div>
-          </div>
+        <div class="credential-grid" id="credentials">
+          <article class="credential-card reveal" aria-labelledby="credential-sql">
+            <p class="credential-issuer">HackerRank</p>
+            <h4 class="education-name" id="credential-sql">SQL (Advanced)</h4>
+            <p class="credential-date">Dic. 2026</p>
+            <p class="education-detail">Evaluación de SQL avanzado con optimización de consultas, índices y funciones de ventana.</p>
+            <a class="credential-link portfolio-link" href="https://www.hackerrank.com/certificates/9d4499adb4c2" target="_blank" rel="noopener noreferrer" aria-labelledby="verify-sql credential-sql">
+              <span id="verify-sql">Ver credencial</span> <span aria-hidden="true">&#8599;</span>
+            </a>
+          </article>
+          <article class="credential-card reveal" aria-labelledby="credential-aws">
+            <p class="credential-issuer">AWS</p>
+            <h4 class="education-name" id="credential-aws">AWS Serverless Demonstrated</h4>
+            <p class="credential-date">Dic. 2026 · Vence en dic. 2027</p>
+            <p class="education-detail">Microcredencial práctica de Amazon Web Services para el diagnóstico de aplicaciones serverless.</p>
+            <a class="credential-link portfolio-link" href="https://www.credly.com/badges/08423e82-e366-48ac-80bf-7970c70e352e/public_url" target="_blank" rel="noopener noreferrer" aria-labelledby="verify-aws credential-aws">
+              <span id="verify-aws">Ver credencial</span> <span aria-hidden="true">&#8599;</span>
+            </a>
+          </article>
+          <article class="credential-card reveal" aria-labelledby="credential-hubspot">
+            <p class="credential-issuer">HubSpot Academy</p>
+            <h4 class="education-name" id="credential-hubspot">HubSpot Sales Hub Software Certified</h4>
+            <p class="credential-date">Oct. 2026 · Vence en nov. 2027</p>
+            <p class="education-detail">Certificación en las herramientas de ventas y gestión comercial de HubSpot Sales Hub.</p>
+            <a class="credential-link portfolio-link" href="https://app.hubspot.com/academy/achievements/xm55yn5y/en/1/alvaro-leon/hubspot-sales-hub-software-certified" target="_blank" rel="noopener noreferrer" aria-labelledby="verify-hubspot credential-hubspot">
+              <span id="verify-hubspot">Ver credencial</span> <span aria-hidden="true">&#8599;</span>
+            </a>
+          </article>
+          <article class="credential-card reveal" aria-labelledby="credential-checkout">
+            <p class="credential-issuer">Mercado Pago Developers</p>
+            <h4 class="education-name" id="credential-checkout">Checkout Pro</h4>
+            <p class="credential-date">Oct. 2026</p>
+            <p class="education-detail">Certificado de aprobación del módulo de integración de Checkout Pro.</p>
+          </article>
+          <article class="credential-card reveal" aria-labelledby="credential-english">
+            <p class="credential-issuer">Cambridge</p>
+            <h4 class="education-name" id="credential-english">B2 First</h4>
+            <p class="credential-date">Oct. 2023</p>
+            <p class="education-detail">Certificación de inglés de nivel B2 de Cambridge University Press &amp; Assessment.</p>
+          </article>
         </div>
 
         <h3 class="education-group-title">Idiomas</h3>
