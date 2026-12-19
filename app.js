@@ -4,6 +4,31 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileLayout = window.matchMedia('(max-width: 800px)');
 
+  const navLinks = [...document.querySelectorAll('.site-nav a, .mobile-nav a')];
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  let navFrame = 0;
+  let currentSection;
+
+  function syncNavigation() {
+    navFrame = 0;
+    const guide = window.innerHeight * .32;
+    const section = sections.findLast((item) => item.getBoundingClientRect().top <= guide);
+    if (!section || currentSection === section.id) return;
+    currentSection = section.id;
+    for (const link of navLinks) {
+      if (link.hash === '#' + currentSection) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function scheduleNavigation() {
+    if (!navFrame) navFrame = requestAnimationFrame(syncNavigation);
+  }
+
+  window.addEventListener('scroll', scheduleNavigation, { passive: true });
+  window.addEventListener('resize', scheduleNavigation, { passive: true });
+  syncNavigation();
+
   if (typeof window.Lenis === 'function') {
     new window.Lenis({
       autoRaf: true,
@@ -27,6 +52,50 @@
     document.querySelectorAll('.reveal:not(.project-card)').forEach((element) => {
       if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
     });
+  }
+
+  const diagram = document.querySelector('.case-diagram');
+  const flowSteps = [...diagram.querySelectorAll('.flow-steps li')];
+  const replay = diagram.querySelector('.flow-replay');
+  let flowTimer;
+
+  function showFlowStep(index) {
+    for (const [position, step] of flowSteps.entries()) {
+      step.classList.toggle('is-reached', position <= index);
+      step.classList.toggle('is-running', position === index);
+    }
+  }
+
+  function playFlow() {
+    clearTimeout(flowTimer);
+    if (reducedMotion.matches) {
+      showFlowStep(flowSteps.length);
+      return;
+    }
+    showFlowStep(-1);
+    let step = 0;
+    function advance() {
+      showFlowStep(step++);
+      if (step <= flowSteps.length) flowTimer = setTimeout(advance, 630);
+    }
+    flowTimer = setTimeout(advance, 140);
+  }
+
+  replay.hidden = false;
+  replay.addEventListener('click', playFlow);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      clearTimeout(flowTimer);
+      showFlowStep(flowSteps.length);
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      playFlow();
+    }, { threshold: .4 });
+    observer.observe(diagram);
   }
 
   const projectFilters = document.querySelectorAll('[data-filter]');
