@@ -6,13 +6,35 @@
 
   const navLinks = [...document.querySelectorAll('.site-nav a, .mobile-nav a')];
   const sections = [...document.querySelectorAll('main > section[id]')];
+  const career = document.querySelector('.experience-list');
+  const roles = [...career.querySelectorAll('.experience-item')];
   let navFrame = 0;
   let currentSection;
+  let currentRole;
+  let careerProgress;
+
+  function syncCareer(guide) {
+    const { top, height } = career.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (guide - top - 32) / Math.max(1, height - 56)));
+    const active = guide >= top && guide < top + height
+      ? roles.findLast((role) => role.getBoundingClientRect().top <= guide)
+      : undefined;
+    const nextProgress = progress.toFixed(3);
+    if (nextProgress !== careerProgress) {
+      career.style.setProperty('--career-progress', nextProgress);
+      careerProgress = nextProgress;
+    }
+    if (currentRole === active) return;
+    currentRole?.classList.remove('is-current');
+    active?.classList.add('is-current');
+    currentRole = active;
+  }
 
   function syncNavigation() {
     navFrame = 0;
     const guide = window.innerHeight * .32;
     const section = sections.findLast((item) => item.getBoundingClientRect().top <= guide);
+    syncCareer(guide);
     if (!section || currentSection === section.id) return;
     currentSection = section.id;
     for (const link of navLinks) {
@@ -49,7 +71,7 @@
       }
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.reveal:not(.project-card)').forEach((element) => {
+    document.querySelectorAll('.reveal:not(.project-card-featured), .stack-category, .education-item').forEach((element) => {
       if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
     });
   }
@@ -125,6 +147,7 @@
       const visible = [];
       for (const card of projectCards) {
         const categories = card.dataset.category.split(' ');
+        card.classList.add('has-filtered');
         card.hidden = filter !== 'all' && !categories.includes(filter);
         if (!card.hidden) visible.push(card);
       }
