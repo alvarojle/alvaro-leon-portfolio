@@ -290,8 +290,8 @@
           outgoingCards.add(outgoing);
           outgoing.animate([
             { translate: '0 0', opacity: 1 },
-            { translate: `${-direction * 32}px -12px`, opacity: 0 },
-          ], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+            { translate: `${-direction * 24}px -8px`, opacity: 0 },
+          ], { duration: 240, easing: 'cubic-bezier(.4, 0, .7, .2)', fill: 'forwards' }).onfinish = () => {
             outgoing.remove();
             outgoingCards.delete(outgoing);
           };
@@ -322,7 +322,7 @@
         ], {
           duration: stayed ? 520 : old ? 400 : 490,
           delay: old ? 0 : Math.min(index * 40, 120),
-          easing: 'cubic-bezier(.22, 1, .36, 1)',
+          easing: 'cubic-bezier(.23, 1, .32, 1)',
           fill: 'backwards',
         });
         projectAnimations.set(card, motion);
