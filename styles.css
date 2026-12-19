@@ -361,6 +361,13 @@ img { display: block; max-width: 100%; }
   color: var(--blue-dark);
   font-weight: 700;
 }
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.project-card-featured .project-heading { align-items: flex-start; }
+.project-card-featured .project-heading img { margin-top: .25rem; }
 .project-title { font: 400 clamp(2rem, 3.8vw, 3.1rem)/1.02 var(--serif); letter-spacing: -.02em; }
 .project-card-featured .project-title { font-size: clamp(2.4rem, 4.6vw, 4.5rem); }
 .project-desc { margin-top: 16px; color: var(--muted); }
@@ -693,7 +700,7 @@ img { display: block; max-width: 100%; }
   font-size: .8rem;
   font-weight: 700;
 }
-.credential-issuer img, .experience-heading img {
+.credential-issuer img, .experience-heading img, .project-heading img {
   flex: none;
   width: 40px;
   height: 40px;
@@ -701,12 +708,14 @@ img { display: block; max-width: 100%; }
   border-radius: 8px;
   transition: transform 330ms var(--arrive);
 }
+.project-heading .project-wordmark { width: 68px; border-radius: 0; }
 [data-full-motion] .credential-card:focus-within .credential-issuer img {
   transform: translateY(-3px) scale(1.06);
 }
 @media (hover: hover) {
   [data-full-motion] .credential-card:hover .credential-issuer img,
-  [data-full-motion] .experience-item:hover .experience-heading img {
+  [data-full-motion] .experience-item:hover .experience-heading img,
+  [data-full-motion] .project-card:hover .project-heading img {
     transform: translateY(-3px) scale(1.06);
   }
 }
