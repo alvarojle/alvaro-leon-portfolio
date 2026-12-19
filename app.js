@@ -132,6 +132,10 @@
   const flowPhase = document.getElementById('flowPhase');
   const flowLog = document.getElementById('flowLog');
   const scenario = document.getElementById('flowScenario');
+  const scenarioTrigger = scenario.querySelector('summary');
+  const scenarioValue = document.getElementById('scenarioValue');
+  const scenarioOptions = [...scenario.querySelectorAll('[data-scenario]')];
+  let selectedScenario = 'approved';
   const checkoutEvents = [
     { step: 0, event: 'Sesión de checkout iniciada' },
     { step: 1, event: 'Confirmación de pago recibida por webhook' },
@@ -161,7 +165,7 @@
     if (shouldReduceMotion() && !manual) return;
     clearTimeout(flowTimer);
     manualFlowRunning = manual;
-    const sequence = scenarios[scenario.value];
+    const sequence = scenarios[selectedScenario];
     flowLog.replaceChildren();
     flowPhase.textContent = 'En curso';
     diagram.style.setProperty('--flow-progress', 0);
@@ -198,7 +202,24 @@
   diagram.querySelector('.flow-controls').hidden = false;
   diagram.querySelector('.flow-console').hidden = false;
   replay.addEventListener('click', () => playFlow(true));
-  scenario.addEventListener('change', () => playFlow(true));
+  for (const option of scenarioOptions) {
+    option.addEventListener('click', () => {
+      selectedScenario = option.dataset.scenario;
+      scenarioValue.textContent = option.querySelector('strong').textContent;
+      for (const item of scenarioOptions) item.setAttribute('aria-pressed', String(item === option));
+      scenario.open = false;
+      scenarioTrigger.focus();
+      playFlow(true);
+    });
+  }
+  scenario.addEventListener('keydown', (event) => {
+    if (!scenario.open || event.key !== 'Escape') return;
+    scenario.open = false;
+    scenarioTrigger.focus();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!scenario.contains(event.target)) scenario.open = false;
+  });
   if ('IntersectionObserver' in window) {
     let entered = false;
     const observer = new IntersectionObserver((entries) => {

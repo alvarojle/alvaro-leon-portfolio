@@ -19,7 +19,7 @@
     <link rel="icon" href="./favicon.ico?v=paleta" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="./assets/alvaro-marca.png" />
     <link rel="stylesheet" href="./vendor/lenis.css" />
-    <link rel="stylesheet" href="./styles.css?v=guia" />
+    <link rel="stylesheet" href="./styles.css?v=trazo" />
   </head>
   <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
@@ -68,13 +68,11 @@
             <a class="text-link" href="https://github.com/alvarojle" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <div class="motion-guide" hidden>
-            <svg class="motion-arrow motion-arrow-wide" viewBox="0 0 108 320" preserveAspectRatio="none" aria-hidden="true">
-              <path class="arrow-trace" pathLength="1" d="M8 14C30 2 61 35 62 58C64 88 26 87 22 116C18 142 73 149 68 173C63 196 33 199 34 226C36 261 85 257 86 280Q88 307 101 311" />
-              <path class="arrow-tip" d="m92 300 9 11-12 4" />
+            <svg class="motion-arrow motion-arrow-wide" viewBox="0 0 96 126" aria-hidden="true">
+              <path class="arrow-trace" pathLength="1" d="M9 9C12 59 37 96 86 109L71 114L86 109L79 96" />
             </svg>
             <svg class="motion-arrow motion-arrow-compact" viewBox="0 0 30 30" aria-hidden="true">
-              <path class="arrow-trace" pathLength="1" d="M3 5v7a7 7 0 0 0 7 7h15" />
-              <path class="arrow-tip" d="m20 14 5 5-5 5" />
+              <path class="arrow-trace" pathLength="1" d="M3 5v7a7 7 0 0 0 7 7h15l-5 5 5-5-5-5" />
             </svg>
             <div class="motion-guide-copy">
               <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Animaciones en este sitio" aria-describedby="motion-note">
@@ -153,11 +151,23 @@
             <figure class="case-diagram" aria-labelledby="flow-caption">
               <figcaption id="flow-caption">Flujo de pago y activación</figcaption>
               <div class="flow-controls" hidden>
-                <label for="flowScenario">Escenario</label>
-                <select id="flowScenario">
-                  <option value="approved">Pago aprobado</option>
-                  <option value="retry">Reintento de sincronización</option>
-                </select>
+                <span id="scenarioLabel">Escenario</span>
+                <details class="scenario-picker" id="flowScenario">
+                  <summary aria-labelledby="scenarioLabel scenarioValue">
+                    <span class="scenario-value" id="scenarioValue">Pago aprobado</span>
+                    <span class="scenario-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="scenario-options" role="group" aria-labelledby="scenarioLabel">
+                    <button type="button" data-scenario="approved" aria-pressed="true">
+                      <strong>Pago aprobado</strong>
+                      <span>El webhook confirma el cobro y el ERP activa la suscripción.</span>
+                    </button>
+                    <button type="button" data-scenario="retry" aria-pressed="false">
+                      <strong>Reintento de sincronización</strong>
+                      <span>La pasarela vuelve a enviar el estado tras un fallo temporal.</span>
+                    </button>
+                  </div>
+                </details>
               </div>
               <ol class="flow-steps">
                 <li><strong>Checkout</strong><span>El cliente elige un plan en la web</span></li>
@@ -639,6 +649,6 @@
 
     <div class="toast" role="status" aria-live="polite" id="toast">Email copiado al portapapeles</div>
     <script src="./vendor/lenis.min.js" defer></script>
-    <script src="./app.js?v=guia" defer></script>
+    <script src="./app.js?v=trazo" defer></script>
   </body>
 </html>
