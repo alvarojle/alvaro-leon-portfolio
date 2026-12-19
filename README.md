@@ -14,6 +14,8 @@ Abre `index.html` directamente en el navegador.
 
 Puedes subir esta carpeta a GitHub Pages, Netlify, Vercel o cualquier hosting estatico. No requiere backend ni build.
 
+El desplazamiento de escritorio usa Lenis 1.3.32, distribuido localmente en `vendor/` con su licencia MIT. Los gestos táctiles conservan el desplazamiento nativo.
+
 ## Editar contenido
 
 - Textos profesionales: `index.html`
