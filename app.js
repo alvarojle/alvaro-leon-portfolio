@@ -4,18 +4,21 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileLayout = window.matchMedia('(max-width: 800px)');
   const motionButton = document.querySelector('.motion-toggle');
+  const motionGuide = document.querySelector('.motion-guide');
+  const motionNote = document.getElementById('motion-note');
   const motionKey = 'portfolio-full-motion';
-  let motionOptIn = false;
+  let motionPreference = null;
   let lenis;
 
   try {
-    motionOptIn = localStorage.getItem(motionKey) === 'true';
+    const saved = localStorage.getItem(motionKey);
+    if (saved !== null) motionPreference = saved === 'true';
   } catch {
     // The animation preference still works for the current page.
   }
 
   function shouldReduceMotion() {
-    return reducedMotion.matches && !motionOptIn;
+    return !(motionPreference ?? !reducedMotion.matches);
   }
 
   const navLinks = [...document.querySelectorAll('.site-nav a, .mobile-nav a')];
@@ -66,11 +69,14 @@
   syncNavigation();
 
   function configureMotion() {
-    const override = reducedMotion.matches && motionOptIn;
-    document.documentElement.toggleAttribute('data-full-motion', override);
-    motionButton.hidden = !reducedMotion.matches;
-    motionButton.setAttribute('aria-pressed', String(override));
-    motionButton.querySelector('span').textContent = override ? 'activadas' : 'desactivadas';
+    const enabled = !shouldReduceMotion();
+    document.documentElement.toggleAttribute('data-full-motion', enabled);
+    motionGuide.hidden = false;
+    motionButton.setAttribute('aria-pressed', String(enabled));
+    motionButton.querySelector('span').textContent = enabled ? 'activadas' : 'desactivadas';
+    motionNote.textContent = enabled
+      ? '(Déjalas activadas para ver el recorrido completo.)'
+      : '(Actívalas para ver todas las transiciones.)';
 
     lenis?.destroy();
     if (typeof window.Lenis !== 'function') return;
@@ -78,9 +84,10 @@
       autoRaf: true,
       lerp: 0.085,
       wheelMultiplier: 0.94,
-      anchors: { lerp: 0.1 },
+      anchors: enabled ? { lerp: 0.1 } : false,
+      smoothWheel: enabled,
       syncTouch: false,
-      respectReducedMotion: !override,
+      respectReducedMotion: !enabled,
     });
   }
 
@@ -122,41 +129,76 @@
   const flowSteps = [...diagram.querySelectorAll('.flow-steps li')];
   const replay = diagram.querySelector('.flow-replay');
   const flowStatus = document.getElementById('flowStatus');
+  const flowPhase = document.getElementById('flowPhase');
+  const flowLog = document.getElementById('flowLog');
+  const scenario = document.getElementById('flowScenario');
+  const checkoutEvents = [
+    { step: 0, event: 'Sesión de checkout iniciada' },
+    { step: 1, event: 'Confirmación de pago recibida por webhook' },
+  ];
+  const activated = { step: 3, event: 'Suscripción activada en el ERP' };
+  const scenarios = {
+    approved: [...checkoutEvents, { step: 2, event: 'Estado del pago sincronizado' }, activated],
+    retry: [
+      ...checkoutEvents,
+      { step: 2, event: 'Sincronización interrumpida. Reintento pendiente', retry: true },
+      { step: 2, event: 'Reintento de sincronización completado' },
+      activated,
+    ],
+  };
   let flowTimer;
   let manualFlowRunning = false;
 
-  function showFlowStep(index) {
+  function showFlowStep(index, retry = false) {
     for (const [position, step] of flowSteps.entries()) {
       step.classList.toggle('is-reached', position <= index);
       step.classList.toggle('is-running', position === index);
     }
+    diagram.classList.toggle('is-retrying', retry);
   }
 
   function playFlow(manual = false) {
+    if (shouldReduceMotion() && !manual) return;
     clearTimeout(flowTimer);
     manualFlowRunning = manual;
-    if (shouldReduceMotion() && !manual) {
-      showFlowStep(flowSteps.length);
-      return;
-    }
+    const sequence = scenarios[scenario.value];
+    flowLog.replaceChildren();
+    flowPhase.textContent = 'En curso';
+    diagram.style.setProperty('--flow-progress', 0);
     showFlowStep(-1);
-    let step = 0;
+
+    let index = 0;
     function advance() {
-      showFlowStep(step);
-      if (manual) {
-        flowStatus.textContent = step < flowSteps.length
-          ? `Paso ${step + 1} de ${flowSteps.length}: ${flowSteps[step].querySelector('strong').textContent}`
-          : 'Recorrido completado: la suscripción se ha activado.';
+      if (!sequence[index]) {
+        showFlowStep(flowSteps.length);
+        flowPhase.textContent = 'Completado';
+        if (manual) flowStatus.textContent = 'Recorrido completado: la suscripción se ha activado.';
+        manualFlowRunning = false;
+        return;
       }
-      step++;
-      if (step <= flowSteps.length) flowTimer = setTimeout(advance, 630);
-      else manualFlowRunning = false;
+
+      const { step, event, retry } = sequence[index++];
+      showFlowStep(step, retry);
+      flowPhase.textContent = retry ? 'Reintento pendiente' : 'En curso';
+      diagram.style.setProperty('--flow-progress', index / sequence.length);
+      const item = document.createElement('li');
+      const number = document.createElement('span');
+      number.textContent = String(index).padStart(2, '0');
+      number.setAttribute('aria-hidden', 'true');
+      item.append(number, event);
+      if (retry) item.classList.add('flow-warning');
+      flowLog.append(item);
+      if (flowLog.children.length > 3) flowLog.firstElementChild.remove();
+      if (manual) flowStatus.textContent = event;
+      flowTimer = setTimeout(advance, retry ? 1150 : 790);
     }
-    flowTimer = setTimeout(advance, 140);
+    flowTimer = setTimeout(advance, 110);
   }
 
-  replay.hidden = false;
+  diagram.querySelector('.flow-controls').hidden = false;
+  diagram.querySelector('.flow-console').hidden = false;
   replay.addEventListener('click', () => playFlow(true));
+  scenario.addEventListener('change', () => playFlow(true));
   if ('IntersectionObserver' in window) {
     let entered = false;
     const observer = new IntersectionObserver((entries) => {
@@ -164,12 +206,12 @@
         if (!entry.isIntersecting) {
           entered = false;
           if (!manualFlowRunning) clearTimeout(flowTimer);
-        } else if (!entered && entry.intersectionRatio >= .4) {
+        } else if (!entered && entry.intersectionRatio >= .32) {
           entered = true;
           if (!manualFlowRunning) playFlow();
         }
       }
-    }, { threshold: [0, .4] });
+    }, { threshold: [0, .32] });
     observer.observe(diagram);
   }
 
@@ -273,17 +315,14 @@
   function updateMotionPreference() {
     configureMotion();
     if (!shouldReduceMotion()) return;
-    clearTimeout(flowTimer);
-    manualFlowRunning = false;
-    showFlowStep(flowSteps.length);
     clearProjectMotion();
   }
 
   reducedMotion.addEventListener('change', updateMotionPreference);
   motionButton.addEventListener('click', () => {
-    motionOptIn = !motionOptIn;
+    motionPreference = shouldReduceMotion();
     try {
-      localStorage.setItem(motionKey, String(motionOptIn));
+      localStorage.setItem(motionKey, String(motionPreference));
     } catch {
       // Browsers can disable storage in some contexts.
     }
