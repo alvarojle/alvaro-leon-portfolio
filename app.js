@@ -21,7 +21,7 @@
     return !(motionPreference ?? !reducedMotion.matches);
   }
 
-  const navLinks = [...document.querySelectorAll('.site-nav a, .mobile-nav a')];
+  const navLinks = [...document.querySelectorAll('.site-nav a')];
   const sections = [...document.querySelectorAll('main > section[id]')];
   const career = document.querySelector('.experience-list');
   const roles = [...career.querySelectorAll('.experience-item')];
@@ -351,23 +351,44 @@
   });
 
   const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
+  const siteNav = document.getElementById('siteNav');
+  const compactNavigation = window.matchMedia('(max-width: 920px)');
 
   function setMenu(open) {
-    mobileNav.hidden = !open;
+    siteNav.toggleAttribute('data-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
   }
 
-  menuToggle.addEventListener('click', () => setMenu(mobileNav.hidden));
-  mobileNav.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setMenu(false);
+  menuToggle.addEventListener('click', () => setMenu(!siteNav.hasAttribute('data-open')));
+  siteNav.addEventListener('click', (event) => {
+    if (compactNavigation.matches && event.target.closest('a')) setMenu(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || mobileNav.hidden) return;
+    if (event.key !== 'Escape' || !siteNav.hasAttribute('data-open')) return;
     setMenu(false);
     menuToggle.focus();
   });
-  mobileLayout.addEventListener('change', () => setMenu(false));
+  compactNavigation.addEventListener('change', () => setMenu(false));
+
+  const terminalToggle = document.getElementById('terminalToggle');
+  const terminalLabel = document.getElementById('terminalLabel');
+  const technicalProfile = document.getElementById('technicalProfile');
+
+  function setProfileOpen(open) {
+    technicalProfile.hidden = !open;
+    terminalToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function syncProfileLayout() {
+    const compact = mobileLayout.matches;
+    terminalToggle.hidden = !compact;
+    terminalLabel.hidden = compact;
+    setProfileOpen(!compact);
+  }
+
+  terminalToggle.addEventListener('click', () => setProfileOpen(technicalProfile.hidden));
+  mobileLayout.addEventListener('change', syncProfileLayout);
+  syncProfileLayout();
 
   const emailButton = document.getElementById('copyEmail');
   const toast = document.getElementById('toast');

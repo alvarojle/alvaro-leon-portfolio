@@ -8,6 +8,17 @@
       content="Portafolio de Alvaro Leon Estrella, Software Engineer &amp; Technical Operations. Desarrollo APIs, integraciones de pagos y automatizaciones con Python, TypeScript y Java."
     />
     <title>Alvaro Leon Estrella — Software Engineer &amp; Technical Operations</title>
+    <link rel="canonical" href="https://alvaro-leon-portfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alvaro-leon-portfolio.vercel.app/" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Alvaro Leon Estrella — Software Engineer &amp; Technical Operations" />
+    <meta property="og:description" content="Portafolio de desarrollo backend, APIs, integraciones de pago y operaciones técnicas." />
+    <meta property="og:image" content="https://alvaro-leon-portfolio.vercel.app/assets/portafolio-social.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alvaro Leon Estrella. Software Engineer &amp; Technical Operations. Backend, APIs e integraciones de pago." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +30,7 @@
     <link rel="icon" href="./favicon.ico?v=al-tipografico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="./assets/alvaro-marca.png?v=al-tipografico" />
     <link rel="stylesheet" href="./vendor/lenis.css" />
-    <link rel="stylesheet" href="./styles.css?v=experiencia-resumen" />
+    <link rel="stylesheet" href="./styles.css?v=perfil-y-nav" />
   </head>
   <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
@@ -30,25 +41,18 @@
           <img src="./assets/alvaro-marca.png?v=al-tipografico" width="35" height="35" alt="" />
           <span>Alvaro Leon Estrella</span>
         </a>
-        <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú de navegación" aria-expanded="false" aria-controls="siteNav">
+          Menú <span aria-hidden="true">+</span>
+        </button>
+        <nav class="site-nav" id="siteNav" aria-label="Navegación principal" data-lenis-prevent>
           <a href="#projects">Proyectos</a>
           <a href="#about">Perfil</a>
           <a href="#experience">Experiencia</a>
+          <a href="#stack">Stack técnico</a>
           <a href="#education">Formación</a>
           <a class="header-contact" href="#contact">Contacto <span aria-hidden="true">↗</span></a>
         </nav>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú de navegación" aria-expanded="false" aria-controls="mobileNav">
-          Menú <span aria-hidden="true">+</span>
-        </button>
       </div>
-      <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil" data-lenis-prevent hidden>
-        <a href="#projects">Proyectos</a>
-        <a href="#about">Perfil</a>
-        <a href="#experience">Experiencia</a>
-        <a href="#stack">Stack técnico</a>
-        <a href="#education">Formación</a>
-        <a href="#contact">Contacto</a>
-      </nav>
       <span class="reading-progress" aria-hidden="true"></span>
     </header>
 
@@ -83,12 +87,15 @@
           </div>
         </div>
         <div class="hero-details">
-          <figure class="terminal-block" aria-labelledby="technical-profile">
-            <figcaption class="terminal-bar" id="technical-profile">
+          <figure class="terminal-block" aria-label="perfil.json">
+            <figcaption class="terminal-bar">
               <span class="terminal-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>perfil.json</span>
+              <span id="terminalLabel">perfil.json</span>
+              <button class="terminal-toggle" id="terminalToggle" type="button" aria-expanded="false" aria-controls="technicalProfile" hidden>
+                perfil.json <span aria-hidden="true"></span>
+              </button>
             </figcaption>
-            <pre class="terminal-body"><code>{
+            <pre class="terminal-body" id="technicalProfile"><code>{
   <span class="t-key">"Desarrollo backend y APIs"</span>:
     <span class="t-value">["FastAPI", "NestJS", "Spring Boot"]</span>,
   <span class="t-key">"Bases de datos y caché"</span>:
@@ -122,7 +129,7 @@
             <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
             <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">Backend</button>
             <button class="filter-btn" type="button" data-filter="erp" aria-pressed="false">ERP</button>
-            <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+            <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Móvil</button>
           </div>
         </div>
 
@@ -618,8 +625,8 @@
           Aporto experiencia en desarrollo backend, APIs, integraciones de pago y operaciones técnicas.
         </p>
         <div class="contact-actions reveal">
-          <a class="cta-button" href="mailto:leonalvaro411@gmail.com">Enviar email</a>
-          <button class="cta-button" type="button" id="copyEmail">Copiar email</button>
+          <a class="cta-button" href="mailto:leonalvaro411@gmail.com">Enviar correo</a>
+          <button class="cta-button" type="button" id="copyEmail">Copiar correo</button>
         </div>
       </section>
     </main>
@@ -635,8 +642,8 @@
       </div>
     </footer>
 
-    <div class="toast" role="status" aria-live="polite" id="toast">Email copiado al portapapeles</div>
+    <div class="toast" role="status" aria-live="polite" id="toast">Correo copiado al portapapeles</div>
     <script src="./vendor/lenis.min.js" defer></script>
-    <script src="./app.js?v=acabado" defer></script>
+    <script src="./app.js?v=perfil-y-nav" defer></script>
   </body>
 </html>
