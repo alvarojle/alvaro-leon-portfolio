@@ -834,9 +834,35 @@ img { display: block; max-width: 100%; }
 .enters-from-top { --arrival-offset: -10px; }
 .stack-category.is-visible:nth-child(even),
 .education-item.is-visible:nth-child(even) { animation-delay: 55ms; }
-.terminal-block { animation: reveal-content 580ms cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes reveal-content {
   from { opacity: .7; transform: translateY(var(--arrival-offset, 12px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-page-intro][data-full-motion] :is(
+  .site-header .brand,
+  .site-nav:not([data-open]),
+  .menu-toggle,
+  .hero-intro > *,
+  .hero-details > *,
+  .projects-heading:not(.is-visible)
+) {
+  animation: settle-intro 570ms var(--arrive) var(--intro-delay, 0ms) backwards;
+}
+
+.site-header :is(.brand, .site-nav, .menu-toggle) { --intro-offset: -9px; }
+.site-nav, .menu-toggle { --intro-delay: 45ms; }
+.hero-role { --intro-delay: 60ms; }
+.hero-name { --intro-delay: 100ms; --intro-offset: 20px; --intro-opacity: 1; }
+.hero-description { --intro-delay: 155ms; }
+.hero-actions { --intro-delay: 205ms; }
+.motion-guide { --intro-delay: 250ms; }
+.terminal-block { --intro-delay: 135ms; --intro-offset: 17px; }
+.hero-index { --intro-delay: 220ms; }
+.projects-heading { --intro-delay: 290ms; }
+
+@keyframes settle-intro {
+  from { opacity: var(--intro-opacity, .68); transform: translateY(var(--intro-offset, 12px)); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -887,6 +913,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; gap: 40px; }
   .hero-name { font-size: clamp(4.6rem, 13.3vw, 7.3rem); }
+  .terminal-block { --intro-delay: 265ms; }
   .hero-index { align-self: start; }
   .projects-heading { align-items: start; flex-direction: column; }
   .project-card-featured { grid-template-columns: 1fr; }

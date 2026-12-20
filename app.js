@@ -93,6 +93,11 @@
 
   configureMotion();
 
+  if (!shouldReduceMotion() && window.scrollY === 0 && ['', '#hero'].includes(window.location.hash)) {
+    document.documentElement.setAttribute('data-page-intro', '');
+    window.setTimeout(() => document.documentElement.removeAttribute('data-page-intro'), 900);
+  }
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
@@ -336,6 +341,7 @@
   function updateMotionPreference() {
     configureMotion();
     if (!shouldReduceMotion()) return;
+    document.documentElement.removeAttribute('data-page-intro');
     clearProjectMotion();
   }
 
