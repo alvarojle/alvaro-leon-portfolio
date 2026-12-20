@@ -32,6 +32,7 @@
   const roles = [...career.querySelectorAll('.experience-item')];
   let navFrame = 0;
   let currentSection;
+  let menuSelection;
   let currentRole;
   let careerProgress;
 
@@ -371,16 +372,20 @@
   const menuToggle = document.getElementById('menuToggle');
 
   function syncNavHighlight() {
-    if (compactNavigation.matches) return;
+    const compact = compactNavigation.matches;
+    if (compact && !siteNav.hasAttribute('data-open')) return;
 
-    const link = siteNav.querySelector('a:focus-visible')
-      ?? siteNav.querySelector('a:hover')
+    const link = menuSelection
+      ?? siteNav.querySelector('a:focus-visible')
+      ?? (compact ? null : siteNav.querySelector('a:hover'))
       ?? siteNav.querySelector('a[aria-current="location"]');
     siteNav.toggleAttribute('data-highlight', Boolean(link));
     if (!link) return;
 
     siteNav.style.setProperty('--nav-highlight-left', link.offsetLeft + 'px');
     siteNav.style.setProperty('--nav-highlight-width', link.offsetWidth + 'px');
+    siteNav.style.setProperty('--nav-highlight-top', link.offsetTop + 'px');
+    siteNav.style.setProperty('--nav-highlight-height', link.offsetHeight + 'px');
   }
 
   siteNav.addEventListener('pointerover', syncNavHighlight);
@@ -400,18 +405,39 @@
   navigationResize.observe(headerInner);
   navigationResize.observe(siteNav);
 
+  let menuCloseTimer;
+
   function setMenu(open) {
+    clearTimeout(menuCloseTimer);
+    menuSelection = undefined;
     siteNav.toggleAttribute('data-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
+
+    if (open) {
+      const active = siteNav.querySelector('a[aria-current="location"]');
+      siteNav.scrollTop = active ? Math.max(0, active.offsetTop + active.offsetHeight - siteNav.clientHeight + 8) : 0;
+      syncNavHighlight();
+    }
   }
 
   menuToggle.addEventListener('click', () => setMenu(!siteNav.hasAttribute('data-open')));
   function navigateToSection(event) {
     const link = event.currentTarget;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (compactNavigation.matches && siteNav.contains(link)) setMenu(false);
     const section = document.getElementById(link.hash.slice(1));
-    if (!section || !lenis || shouldReduceMotion()) return;
+    const smooth = section && lenis && !shouldReduceMotion();
+
+    if (compactNavigation.matches && siteNav.contains(link)) {
+      if (smooth && siteNav.hasAttribute('data-highlight') && link.getAttribute('aria-current') !== 'location') {
+        clearTimeout(menuCloseTimer);
+        menuSelection = link;
+        syncNavHighlight();
+        menuCloseTimer = setTimeout(() => setMenu(false), 200);
+      } else {
+        setMenu(false);
+      }
+    }
+    if (!smooth) return;
 
     // Use a single Lenis journey so the reveal starts when this anchor reaches its destination.
     event.preventDefault();
@@ -461,7 +487,7 @@
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !siteNav.hasAttribute('data-open')) return;
     setMenu(false);
-    menuToggle.focus();
+    menuToggle.focus({ preventScroll: true });
   });
   compactNavigation.addEventListener('change', () => setMenu(false));
 
