@@ -796,7 +796,13 @@ img { display: block; max-width: 100%; }
 }
 .contact-section h2 { margin-bottom: 18px; }
 .contact-section p { max-width: 52ch; color: #e3e5ed; }
-.contact-actions { flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.contact-status {
+  min-block-size: 1lh;
+  margin-block: 4px;
+  color: var(--accent);
+  font-size: .8rem;
+}
+.contact-actions { flex-wrap: wrap; gap: 10px; }
 .contact-actions button { background: transparent; border-color: #a9b0ce; }
 .contact-actions button:hover { background: #32384d; }
 .contact-section :focus-visible { outline-color: var(--accent); }
@@ -810,18 +816,6 @@ img { display: block; max-width: 100%; }
   font-size: .9rem;
 }
 .footer-links { gap: 17px; font-weight: 600; }
-.toast {
-  position: fixed;
-  z-index: 12;
-  right: 14px;
-  bottom: 14px;
-  background: var(--ink);
-  color: white;
-  padding: 10px 16px;
-  opacity: 0;
-  pointer-events: none;
-}
-.toast.is-visible { opacity: 1; }
 [data-full-motion] :is(
   .reveal.is-visible:not(.experience-item, .has-filtered),
   .stack-category.is-visible,

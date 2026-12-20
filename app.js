@@ -455,15 +455,15 @@
   syncProfileLayout();
 
   const emailButton = document.getElementById('copyEmail');
-  const toast = document.getElementById('toast');
-  let toastTimer;
+  const copyStatus = document.getElementById('copyStatus');
+  let copyStatusTimer;
   emailButton.addEventListener('click', async () => {
     const email = 'leonalvaro411@gmail.com';
     try {
       await navigator.clipboard.writeText(email);
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      copyStatus.textContent = 'Correo copiado';
+      clearTimeout(copyStatusTimer);
+      copyStatusTimer = setTimeout(() => { copyStatus.textContent = ''; }, 2200);
     } catch {
       window.location.href = 'mailto:' + email;
     }
