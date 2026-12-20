@@ -414,7 +414,7 @@ img { display: block; max-width: 100%; }
   padding-top: 14px;
   border-top: 1px solid #dedee3;
 }
-.project-repo-link {
+.project-card .project-repo-link {
   margin-top: 12px;
   align-self: flex-start;
   font-size: .82rem;
