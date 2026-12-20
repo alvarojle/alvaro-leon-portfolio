@@ -9,6 +9,7 @@
   const motionKey = 'portfolio-full-motion';
   let motionPreference = null;
   let lenis;
+  let menuArrival;
 
   try {
     const saved = localStorage.getItem(motionKey);
@@ -23,6 +24,8 @@
 
   const navLinks = [...document.querySelectorAll('.site-nav a')];
   const sections = [...document.querySelectorAll('main > section[id]')];
+  const introSelector = '.hero-intro > *, .hero-details > *, .projects-heading';
+  const revealSelector = `.reveal, .stack-category, .education-item, ${introSelector}`;
   const career = document.querySelector('.experience-list');
   const roles = [...career.querySelectorAll('.experience-item')];
   let navFrame = 0;
@@ -50,7 +53,10 @@
   function syncNavigation() {
     navFrame = 0;
     const guide = window.innerHeight * .32;
-    const section = sections.findLast((item) => item.getBoundingClientRect().top <= guide);
+    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const section = atPageEnd
+      ? sections.at(-1)
+      : sections.findLast((item) => item.getBoundingClientRect().top <= guide);
     syncCareer(guide);
     if (!section || currentSection === section.id) return;
     currentSection = section.id;
@@ -78,7 +84,9 @@
       ? '(Déjalas activadas para ver el recorrido completo.)'
       : '(Actívalas para ver todas las transiciones.)';
 
+    menuArrival = undefined;
     lenis?.destroy();
+    lenis = undefined;
     if (typeof window.Lenis !== 'function') return;
     lenis = new window.Lenis({
       autoRaf: true,
@@ -88,6 +96,9 @@
       smoothWheel: enabled,
       syncTouch: false,
       respectReducedMotion: !enabled,
+      virtualScroll: ({ deltaX, deltaY }) => {
+        if (deltaX || deltaY) menuArrival = undefined;
+      },
     });
   }
 
@@ -98,8 +109,12 @@
     window.setTimeout(() => document.documentElement.removeAttribute('data-page-intro'), 900);
   }
 
+  function reveal(target, fromAbove) {
+    target.classList.toggle('enters-from-top', fromAbove);
+    target.classList.add('is-visible');
+  }
+
   if ('IntersectionObserver' in window) {
-    const introSelector = '.hero-intro > *, .hero-details > *, .projects-heading';
     const introElements = document.documentElement.hasAttribute('data-page-intro')
       ? new Set(document.querySelectorAll(introSelector))
       : new Set();
@@ -115,12 +130,11 @@
         }
         if (intersectionRatio < .14 || intersectionRect.height < Math.min(20, boundingClientRect.height)) continue;
         if (introElements.has(target) || target.classList.contains('is-visible')) continue;
-        const fromAbove = boundingClientRect.top < (rootBounds?.top ?? 0);
-        target.classList.toggle('enters-from-top', fromAbove);
-        target.classList.add('is-visible');
+        if (menuArrival?.section.contains(target)) continue;
+        reveal(target, boundingClientRect.top < (rootBounds?.top ?? 0));
       }
     }, { rootMargin: '-70px 0px 0px', threshold: [0, .14, .4, .7, 1] });
-    document.querySelectorAll(`.reveal, .stack-category, .education-item, ${introSelector}`).forEach((element) => {
+    document.querySelectorAll(revealSelector).forEach((element) => {
       reentry.observe(element);
     });
   }
@@ -362,7 +376,52 @@
 
   menuToggle.addEventListener('click', () => setMenu(!siteNav.hasAttribute('data-open')));
   siteNav.addEventListener('click', (event) => {
-    if (compactNavigation.matches && event.target.closest('a')) setMenu(false);
+    const link = event.target.closest('a');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (compactNavigation.matches) setMenu(false);
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section || !lenis || shouldReduceMotion()) return;
+
+    // This menu manages its own fragment navigation. Let Lenis handle the other anchor links.
+    event.preventDefault();
+    event.stopPropagation();
+    document.documentElement.removeAttribute('data-page-intro');
+    const topInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const scrollLimit = document.documentElement.scrollHeight - window.innerHeight;
+    const destination = Math.max(0, Math.min(scrollLimit, window.scrollY + section.getBoundingClientRect().top - topInset));
+    const distance = destination - window.scrollY;
+    const elements = [...section.querySelectorAll(revealSelector)];
+    const arrival = { section };
+    menuArrival = arrival;
+    for (const element of elements) element.classList.remove('is-visible');
+    if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+
+    lenis.scrollTo(destination, {
+      duration: Math.min(.95, .48 + Math.abs(distance) / 9000),
+      easing: (progress) => 1 - (1 - progress) ** 3,
+      onComplete: () => {
+        // Let the browser commit the last scroll frame before starting the destination's reveal.
+        requestAnimationFrame(() => {
+          if (menuArrival !== arrival) return;
+          menuArrival = undefined;
+          section.tabIndex = -1;
+          section.focus({ preventScroll: true });
+          const visible = elements.filter((element) => {
+            const { top, bottom, height } = element.getBoundingClientRect();
+            return height > 0 && top < window.innerHeight - 10 && bottom > topInset;
+          });
+          for (const element of visible) {
+            element.classList.remove('has-filtered');
+            reveal(element, distance < -1);
+          }
+        });
+      },
+    });
+  });
+  window.addEventListener('popstate', () => {
+    if (!menuArrival) return;
+    menuArrival = undefined;
+    lenis?.reset();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !siteNav.hasAttribute('data-open')) return;
