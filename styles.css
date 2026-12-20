@@ -699,6 +699,7 @@ img { display: block; max-width: 100%; }
 .stack-category { border-top: 1px solid var(--ink); padding-block: 14px; }
 .stack-category h3, .education-group-title { font-size: 1.05rem; font-weight: 700; }
 .stack-items { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-top: 12px; color: var(--muted); font-size: .88rem; }
+.stack-items strong { color: var(--ink); }
 
 .education-group-title { margin-block: 34px 12px; }
 .education-item { padding-block: 13px; align-items: baseline; }
