@@ -683,13 +683,6 @@ img { display: block; max-width: 100%; }
 }
 .experience-role { transition: color 300ms var(--arrive); }
 .experience-item.is-current .experience-role { color: var(--blue-dark); }
-.experience-item.is-visible > :last-child {
-  animation: enter-career 530ms cubic-bezier(.23, 1, .32, 1) both;
-}
-@keyframes enter-career {
-  from { opacity: .65; transform: translate(12px, var(--arrival-offset, 10px)); }
-  to { opacity: 1; transform: translate(0, 0); }
-}
 .experience-date, .education-badge { font-weight: 600; font-size: .84rem; color: var(--blue-dark); padding-top: 3px; }
 .experience-heading { display: flex; align-items: center; gap: 11px; }
 .experience-role { font-size: 1.16rem; line-height: 1.35; }
@@ -822,20 +815,24 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .toast.is-visible { opacity: 1; }
-.reveal.is-visible:not(.experience-item, .project-card),
-.stack-category.is-visible,
-.education-item.is-visible {
-  animation: reveal-content 430ms cubic-bezier(.23, 1, .32, 1) both;
+[data-full-motion] :is(
+  .reveal.is-visible:not(.experience-item, .has-filtered),
+  .stack-category.is-visible,
+  .education-item.is-visible,
+  .experience-item.is-visible > :last-child,
+  .hero-intro > .is-visible,
+  .hero-details > .is-visible
+) {
+  animation: reveal-content var(--reveal-duration, 460ms) var(--arrive) var(--reveal-delay, 0ms) backwards;
 }
-.project-card.is-visible:not(.has-filtered) {
-  animation: reveal-content 560ms var(--arrive) both;
-}
-.project-card.is-visible:not(.has-filtered):nth-child(odd) { animation-delay: 85ms; }
-.enters-from-top { --arrival-offset: -10px; }
-.stack-category.is-visible:nth-child(even),
-.education-item.is-visible:nth-child(even) { animation-delay: 55ms; }
+.project-card, .experience-item, .credential-card { --reveal-duration: 540ms; }
+.enters-from-top { --arrival-offset: -15px; }
+:is(.project-card, .credential-card, .stack-category, .education-item):nth-child(even) { --reveal-delay: 55ms; }
+.about-text, .hero-description, .terminal-block, .contact-section p { --reveal-delay: 45ms; }
+.about-stats, .hero-actions, .motion-guide, .hero-index, .contact-actions { --reveal-delay: 90ms; }
+.hero-name { --reveal-opacity: 1; }
 @keyframes reveal-content {
-  from { opacity: .7; transform: translateY(var(--arrival-offset, 12px)); }
+  from { opacity: var(--reveal-opacity, .76); transform: translateY(var(--arrival-offset, 15px)); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -843,8 +840,8 @@ img { display: block; max-width: 100%; }
   .site-header .brand,
   .site-nav:not([data-open]),
   .menu-toggle,
-  .hero-intro > *,
-  .hero-details > *,
+  .hero-intro > :not(.is-visible),
+  .hero-details > :not(.is-visible),
   .projects-heading:not(.is-visible)
 ) {
   animation: settle-intro 570ms var(--arrive) var(--intro-delay, 0ms) backwards;

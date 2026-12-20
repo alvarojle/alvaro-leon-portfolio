@@ -99,33 +99,28 @@
   }
 
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add('is-visible');
-        observer.unobserve(target);
-      }
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal:not(.project-card, .experience-item), .stack-category, .education-item').forEach((element) => {
-      if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
-    });
+    const introSelector = '.hero-intro > *, .hero-details > *, .projects-heading';
+    const introElements = document.documentElement.hasAttribute('data-page-intro')
+      ? new Set(document.querySelectorAll(introSelector))
+      : new Set();
 
     const reentry = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        const { target, boundingClientRect, rootBounds, isIntersecting, intersectionRatio } = entry;
+        const { target, boundingClientRect, intersectionRect, rootBounds, isIntersecting, intersectionRatio } = entry;
         if (!isIntersecting) {
+          introElements.delete(target);
           target.classList.remove('is-visible');
           if (!target.hidden) target.classList.remove('has-filtered');
           continue;
         }
-        if (intersectionRatio < .14 || target.classList.contains('is-visible')) continue;
+        if (intersectionRatio < .14 || intersectionRect.height < Math.min(20, boundingClientRect.height)) continue;
+        if (introElements.has(target) || target.classList.contains('is-visible')) continue;
         const fromAbove = boundingClientRect.top < (rootBounds?.top ?? 0);
         target.classList.toggle('enters-from-top', fromAbove);
         target.classList.add('is-visible');
       }
-    }, { rootMargin: '-70px 0px 0px', threshold: [0, .14] });
-    document.querySelectorAll('.experience-item, .project-card:not(.project-card-featured)').forEach((element) => {
+    }, { rootMargin: '-70px 0px 0px', threshold: [0, .14, .4, .7, 1] });
+    document.querySelectorAll(`.reveal, .stack-category, .education-item, ${introSelector}`).forEach((element) => {
       reentry.observe(element);
     });
   }
