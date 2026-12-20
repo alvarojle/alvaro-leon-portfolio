@@ -128,6 +128,7 @@
           <h2 class="section-label">Proyectos</h2>
           <div class="filters" role="group" aria-label="Filtrar proyectos">
             <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter-btn" type="button" data-filter="opensource" aria-pressed="false">Open Source</button>
             <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">Backend</button>
             <button class="filter-btn" type="button" data-filter="erp" aria-pressed="false">ERP</button>
             <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Móvil</button>
@@ -194,6 +195,54 @@
               </div>
               <p class="visually-hidden" id="flowStatus" role="status"></p>
             </figure>
+          </article>
+
+          <article class="project-card reveal" data-category="opensource backend">
+            <div class="project-heading">
+              <img src="./assets/project-logos/mercadopago-webhook-guard.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3 class="project-title">mercadopago-webhook-guard</h3>
+            </div>
+            <p class="project-desc">
+              Librería Open Source en Python para validar firmas HMAC-SHA256 de webhooks de Mercado Pago, bloquear ataques de repetición y garantizar idempotencia.
+            </p>
+            <ul class="project-highlights">
+              <li>Incluye dependencia nativa para FastAPI, stores intercambiables (Memory, SQLite y Redis) y CLI para firmar webhooks locales.</li>
+              <li>Sin dependencias obligatorias en el núcleo, con pruebas automatizadas y CI en GitHub Actions para Python 3.10 a 3.12.</li>
+            </ul>
+            <ul class="project-tech">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>Redis</li>
+              <li>SQLite</li>
+              <li>Open Source</li>
+            </ul>
+            <a class="credential-link portfolio-link project-repo-link" href="https://github.com/alvarojle/mercadopago-webhook-guard" target="_blank" rel="noopener noreferrer">
+              <span>Ver repositorio en GitHub</span> <span aria-hidden="true">&#8599;</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal" data-category="opensource backend">
+            <div class="project-heading">
+              <img src="./assets/project-logos/outbox-relay-ts.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3 class="project-title">outbox-relay-ts</h3>
+            </div>
+            <p class="project-desc">
+              Motor Open Source en TypeScript para implementar el patrón Transactional Outbox en envíos de webhooks, mensajería y eventos entre servicios.
+            </p>
+            <ul class="project-highlights">
+              <li>Recupera leases vencidos tras caídas de workers, aplica backoff exponencial con jitter y mueve fallos persistentes a Dead Letter Queue (DLQ).</li>
+              <li>Cero dependencias en tiempo de ejecución, tipado estricto, apagado elegante (graceful shutdown) y CI en Node 20 y 22.</li>
+            </ul>
+            <ul class="project-tech">
+              <li>TypeScript</li>
+              <li>Node.js</li>
+              <li>Outbox Pattern</li>
+              <li>DLQ</li>
+              <li>Open Source</li>
+            </ul>
+            <a class="credential-link portfolio-link project-repo-link" href="https://github.com/alvarojle/outbox-relay-ts" target="_blank" rel="noopener noreferrer">
+              <span>Ver repositorio en GitHub</span> <span aria-hidden="true">&#8599;</span>
+            </a>
           </article>
 
           <article class="project-card reveal" data-category="backend">
