@@ -93,6 +93,39 @@ img { display: block; max-width: 100%; }
 
 .brand { gap: 11px; font-weight: 700; line-height: 1.1; }
 .brand img { flex: none; }
+.site-header .brand-mark {
+  flex: none;
+  position: relative;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid #d1d8eb;
+  background: linear-gradient(145deg, #fffdf8 35%, #dce5ff);
+  box-shadow: 0 3px 9px #25346915;
+}
+.site-header .brand-mark img { border-radius: 7px; }
+.brand-wordmark {
+  position: relative;
+  letter-spacing: -.018em;
+}
+.brand-wordmark em {
+  color: var(--blue-dark);
+  font: italic 400 1.22em/.84 var(--serif);
+}
+.brand-wordmark::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  transform: scaleX(.22);
+  transform-origin: left;
+  opacity: .45;
+  transition: transform 260ms var(--arrive), opacity 180ms ease;
+}
+.site-header .brand:is(:hover, :focus-visible) .brand-wordmark::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
 .site-nav { gap: clamp(3px, 1vw, 13px); font-size: .9rem; font-weight: 600; }
 .site-nav a {
   border-radius: 6px;
@@ -928,7 +961,8 @@ img { display: block; max-width: 100%; }
     gap: clamp(10px, 3vw, 22px);
   }
   .header-inner .brand { min-width: 0; gap: 8px; }
-  .header-inner .brand span { overflow-wrap: anywhere; }
+  .header-inner .brand-wordmark { overflow-wrap: anywhere; }
+  .site-header .brand-mark img { width: 31px; height: 31px; }
   .site-nav { display: none; }
   .menu-toggle {
     display: inline-flex;

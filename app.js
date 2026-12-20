@@ -356,6 +356,7 @@
     if (!shouldReduceMotion()) return;
     document.documentElement.removeAttribute('data-page-intro');
     clearProjectMotion();
+    if (menuExit) setMenu(false, false);
   }
 
   reducedMotion.addEventListener('change', updateMotionPreference);
@@ -373,7 +374,7 @@
 
   function syncNavHighlight() {
     const compact = compactNavigation.matches;
-    if (compact && !siteNav.hasAttribute('data-open')) return;
+    if (compact && (!siteNav.hasAttribute('data-open') || siteNav.inert)) return;
 
     const link = menuSelection
       ?? siteNav.querySelector(compact ? 'a:focus' : 'a:focus-visible')
@@ -406,12 +407,32 @@
   navigationResize.observe(siteNav);
 
   let menuCloseTimer;
+  let menuExit;
 
-  function setMenu(open) {
+  function setMenu(open, animate = true) {
     clearTimeout(menuCloseTimer);
-    menuSelection = undefined;
-    siteNav.toggleAttribute('data-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
+
+    if (!open && animate && compactNavigation.matches && !shouldReduceMotion() && siteNav.hasAttribute('data-open')) {
+      if (menuExit) return;
+      const { opacity, clipPath } = getComputedStyle(siteNav);
+      siteNav.inert = true;
+      const exit = siteNav.animate(
+        [{ opacity, clipPath }, { opacity: 0, clipPath: 'inset(0 0 100% 0)' }],
+        { duration: 180, easing: 'cubic-bezier(.4, 0, .45, 1)', fill: 'forwards' }
+      );
+      menuExit = exit;
+      exit.onfinish = () => {
+        if (menuExit === exit) setMenu(false, false);
+      };
+      return;
+    }
+
+    menuExit?.cancel();
+    menuExit = undefined;
+    menuSelection = undefined;
+    siteNav.inert = false;
+    siteNav.toggleAttribute('data-open', open);
 
     if (open) {
       const active = siteNav.querySelector('a[aria-current="location"]');
@@ -420,7 +441,7 @@
     }
   }
 
-  menuToggle.addEventListener('click', () => setMenu(!siteNav.hasAttribute('data-open')));
+  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
   function navigateToSection(event) {
     const link = event.currentTarget;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -432,7 +453,7 @@
         clearTimeout(menuCloseTimer);
         menuSelection = link;
         syncNavHighlight();
-        menuCloseTimer = setTimeout(() => setMenu(false), 200);
+        menuCloseTimer = setTimeout(() => setMenu(false), 110);
       } else {
         setMenu(false);
       }
@@ -486,10 +507,10 @@
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !siteNav.hasAttribute('data-open')) return;
-    setMenu(false);
     menuToggle.focus({ preventScroll: true });
+    setMenu(false);
   });
-  compactNavigation.addEventListener('change', () => setMenu(false));
+  compactNavigation.addEventListener('change', () => setMenu(false, false));
 
   const terminalToggle = document.getElementById('terminalToggle');
   const terminalLabel = document.getElementById('terminalLabel');
