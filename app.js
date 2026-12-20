@@ -376,7 +376,7 @@
     if (compact && !siteNav.hasAttribute('data-open')) return;
 
     const link = menuSelection
-      ?? siteNav.querySelector('a:focus-visible')
+      ?? siteNav.querySelector(compact ? 'a:focus' : 'a:focus-visible')
       ?? (compact ? null : siteNav.querySelector('a:hover'))
       ?? siteNav.querySelector('a[aria-current="location"]');
     siteNav.toggleAttribute('data-highlight', Boolean(link));
