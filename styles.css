@@ -548,6 +548,7 @@ img { display: block; max-width: 100%; }
   z-index: 3;
   inset: calc(100% + 7px) 0 auto;
   display: grid;
+  gap: 6px;
   padding: 6px;
   background: linear-gradient(155deg, #344566, #202b42 72%) padding-box,
     linear-gradient(140deg, #7189b7, #3b4e70) border-box;
@@ -573,6 +574,12 @@ img { display: block; max-width: 100%; }
 .scenario-options button span { color: #d1ddf1; font-size: .71rem; line-height: 1.4; }
 .scenario-picker:not([open]) .scenario-options {
   display: none;
+}
+@media (max-width: 920px) {
+  .scenario-options {
+    position: static;
+    margin-top: 8px;
+  }
 }
 .flow-console { margin-top: 17px; border-top: 1px solid #576888; }
 .flow-console::before {
