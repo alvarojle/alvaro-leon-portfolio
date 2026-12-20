@@ -22,7 +22,9 @@
     return !(motionPreference ?? !reducedMotion.matches);
   }
 
-  const navLinks = [...document.querySelectorAll('.site-nav a')];
+  const siteNav = document.getElementById('siteNav');
+  const navLinks = [...siteNav.querySelectorAll('a')];
+  const compactNavigation = window.matchMedia('(max-width: 920px)');
   const sections = [...document.querySelectorAll('main > section[id]')];
   const introSelector = '.hero-intro > *, .hero-details > *, .projects-heading';
   const revealSelector = `.reveal, .stack-category, .education-item, ${introSelector}`;
@@ -64,6 +66,7 @@
       if (link.hash === '#' + currentSection) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
+    syncNavHighlight();
   }
 
   function scheduleNavigation() {
@@ -366,8 +369,36 @@
   });
 
   const menuToggle = document.getElementById('menuToggle');
-  const siteNav = document.getElementById('siteNav');
-  const compactNavigation = window.matchMedia('(max-width: 920px)');
+
+  function syncNavHighlight() {
+    if (compactNavigation.matches) return;
+
+    const link = siteNav.querySelector('a:focus-visible')
+      ?? siteNav.querySelector('a:hover')
+      ?? siteNav.querySelector('a[aria-current="location"]');
+    siteNav.toggleAttribute('data-highlight', Boolean(link));
+    if (!link) return;
+
+    siteNav.style.setProperty('--nav-highlight-left', link.offsetLeft + 'px');
+    siteNav.style.setProperty('--nav-highlight-width', link.offsetWidth + 'px');
+  }
+
+  siteNav.addEventListener('pointerover', syncNavHighlight);
+  siteNav.addEventListener('pointerleave', syncNavHighlight);
+  siteNav.addEventListener('focusin', syncNavHighlight);
+  siteNav.addEventListener('focusout', () => requestAnimationFrame(syncNavHighlight));
+  const headerInner = document.querySelector('.header-inner');
+  const navigationResize = new ResizeObserver(() => {
+    const rootStyle = document.documentElement.style;
+    if (compactNavigation.matches) {
+      rootStyle.setProperty('--header', headerInner.getBoundingClientRect().height + 'px');
+    } else {
+      rootStyle.removeProperty('--header');
+    }
+    syncNavHighlight();
+  });
+  navigationResize.observe(headerInner);
+  navigationResize.observe(siteNav);
 
   function setMenu(open) {
     siteNav.toggleAttribute('data-open', open);
