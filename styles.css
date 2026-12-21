@@ -929,7 +929,13 @@ img { display: block; max-width: 100%; }
   transform: translateY(6px);
   transition-delay: 0s, 0s, 0s, 180ms;
 }
-.back-to-top:is(:hover, :focus-visible) { background: #e9eeff; }
+.back-to-top:is(:active, :focus-visible) { background: #e9eeff; }
+.back-to-top span { transition: transform 220ms var(--arrive); }
+[data-full-motion] .back-to-top:focus-visible span { transform: translateY(-3px); }
+@media (hover: hover) {
+  .back-to-top:hover { background: #e9eeff; }
+  [data-full-motion] .back-to-top:hover span { transform: translateY(-3px); }
+}
 @media (max-width: 920px) {
   .footer { padding-block-end: max(72px, calc(env(safe-area-inset-bottom) + 58px)); }
 }

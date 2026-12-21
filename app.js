@@ -523,6 +523,14 @@
   for (const link of [...navLinks, ...heroLinks, backToTop]) {
     link.addEventListener('click', navigateToSection);
   }
+  backToTop.addEventListener('pointerup', (event) => {
+    if (event.pointerType !== 'touch' || shouldReduceMotion()) return;
+    backToTop.firstElementChild.animate([
+      { transform: 'translateY(1px) scale(.84)' },
+      { transform: 'translateY(-3px)', offset: .58 },
+      { transform: 'none' },
+    ], { duration: 210, easing: 'ease-out' });
+  });
   window.addEventListener('popstate', () => {
     if (!sectionArrival) return;
     sectionArrival = undefined;
