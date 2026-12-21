@@ -108,9 +108,22 @@
 
   configureMotion();
 
-  if (!shouldReduceMotion() && window.scrollY === 0 && ['', '#hero'].includes(window.location.hash)) {
+  let pageIntroTimer;
+
+  function stopPageIntro() {
+    clearTimeout(pageIntroTimer);
+    document.documentElement.removeAttribute('data-page-intro');
+  }
+
+  function playPageIntro() {
+    stopPageIntro();
+    for (const element of document.querySelectorAll(introSelector)) element.classList.remove('is-visible');
     document.documentElement.setAttribute('data-page-intro', '');
-    window.setTimeout(() => document.documentElement.removeAttribute('data-page-intro'), 900);
+    pageIntroTimer = setTimeout(stopPageIntro, 900);
+  }
+
+  if (!shouldReduceMotion() && window.scrollY === 0 && ['', '#hero'].includes(window.location.hash)) {
+    playPageIntro();
   }
 
   function reveal(target, fromAbove) {
@@ -135,6 +148,7 @@
         if (intersectionRatio < .14 || intersectionRect.height < Math.min(20, boundingClientRect.height)) continue;
         if (introElements.has(target) || target.classList.contains('is-visible')) continue;
         if (sectionArrival?.section.contains(target)) continue;
+        if (document.documentElement.hasAttribute('data-page-intro') && target.matches(introSelector)) continue;
         reveal(target, boundingClientRect.top < (rootBounds?.top ?? 0));
       }
     }, { rootMargin: '-70px 0px 0px', threshold: [0, .14, .4, .7, 1] });
@@ -354,7 +368,7 @@
   function updateMotionPreference() {
     configureMotion();
     if (!shouldReduceMotion()) return;
-    document.documentElement.removeAttribute('data-page-intro');
+    stopPageIntro();
     clearProjectMotion();
     if (menuExit) setMenu(false, false);
   }
@@ -447,6 +461,7 @@
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const section = document.getElementById(link.hash.slice(1));
     const smooth = section && lenis && !shouldReduceMotion();
+    const returnsHome = section?.id === 'hero';
 
     if (compactNavigation.matches && siteNav.contains(link)) {
       if (smooth && siteNav.hasAttribute('data-highlight') && link.getAttribute('aria-current') !== 'location') {
@@ -458,15 +473,16 @@
         setMenu(false);
       }
     }
+    if (returnsHome && compactNavigation.matches && siteNav.hasAttribute('data-open')) setMenu(false);
     if (!smooth) return;
 
     // Use a single Lenis journey so the reveal starts when this anchor reaches its destination.
     event.preventDefault();
     event.stopPropagation();
-    document.documentElement.removeAttribute('data-page-intro');
+    stopPageIntro();
     const topInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const scrollLimit = document.documentElement.scrollHeight - window.innerHeight;
-    const destination = Math.max(0, Math.min(scrollLimit, window.scrollY + section.getBoundingClientRect().top - topInset));
+    const destination = returnsHome ? 0 : Math.max(0, Math.min(scrollLimit, window.scrollY + section.getBoundingClientRect().top - topInset));
     const distance = destination - window.scrollY;
     const elements = [...section.querySelectorAll(revealSelector)];
     const arrival = { section };
@@ -484,6 +500,10 @@
           sectionArrival = undefined;
           section.tabIndex = -1;
           section.focus({ preventScroll: true });
+          if (returnsHome) {
+            playPageIntro();
+            return;
+          }
           const visible = elements.filter((element) => {
             const { top, bottom, height } = element.getBoundingClientRect();
             return height > 0 && top < window.innerHeight - 10 && bottom > topInset;
@@ -496,7 +516,7 @@
       },
     });
   }
-  const heroLinks = document.querySelectorAll('.hero-actions a[href^="#"], .hero-index a[href^="#"]');
+  const heroLinks = document.querySelectorAll('.hero-actions a[href^="#"], .hero-index a[href^="#"], .brand[href="#hero"]');
   for (const link of [...navLinks, ...heroLinks]) {
     link.addEventListener('click', navigateToSection);
   }
