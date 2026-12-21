@@ -26,6 +26,8 @@
   const navLinks = [...siteNav.querySelectorAll('a')];
   const compactNavigation = window.matchMedia('(max-width: 920px)');
   const sections = [...document.querySelectorAll('main > section[id]')];
+  const hero = document.getElementById('hero');
+  const backToTop = document.getElementById('backToTop');
   const introSelector = '.hero-intro > *, .hero-details > *, .projects-heading';
   const revealSelector = `.reveal, .stack-category, .education-item, ${introSelector}`;
   const career = document.querySelector('.experience-list');
@@ -56,6 +58,7 @@
   function syncNavigation() {
     navFrame = 0;
     const guide = window.innerHeight * .32;
+    backToTop.toggleAttribute('hidden', hero.getBoundingClientRect().bottom > guide);
     const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const section = atPageEnd
       ? sections.at(-1)
@@ -517,7 +520,7 @@
     });
   }
   const heroLinks = document.querySelectorAll('.hero-actions a[href^="#"], .hero-index a[href^="#"], .brand[href="#hero"]');
-  for (const link of [...navLinks, ...heroLinks]) {
+  for (const link of [...navLinks, ...heroLinks, backToTop]) {
     link.addEventListener('click', navigateToSection);
   }
   window.addEventListener('popstate', () => {
