@@ -217,6 +217,8 @@ img { display: block; max-width: 100%; }
 }
 
 .section { padding-block: clamp(62px, 9vw, 132px); border-top: 1px solid var(--line); }
+.section[tabindex="-1"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.section[data-pointer-arrival]:focus { outline: none; }
 .section-label, .contact-section h2 {
   font: 400 clamp(3.2rem, 8vw, 6.4rem)/.95 var(--serif);
   letter-spacing: -.035em;
@@ -922,6 +924,15 @@ img { display: block; max-width: 100%; }
   line-height: 1;
   transition: background-color 180ms var(--arrive), opacity 180ms ease,
     transform 180ms var(--arrive), visibility 0s;
+}
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(var(--blue) var(--page-progress, 0%), transparent 0);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  pointer-events: none;
 }
 .back-to-top[inert] {
   visibility: hidden;

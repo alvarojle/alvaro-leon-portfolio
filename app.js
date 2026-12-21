@@ -58,8 +58,14 @@
   function syncNavigation() {
     navFrame = 0;
     const guide = window.innerHeight * .32;
+    const scrollLimit = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPosition = window.scrollY;
     backToTop.inert = hero.getBoundingClientRect().bottom > guide;
-    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (!backToTop.inert) {
+      const progress = Math.min(1, Math.max(0, scrollPosition / Math.max(1, scrollLimit)));
+      backToTop.style.setProperty('--page-progress', (progress * 100).toFixed(2) + '%');
+    }
+    const atPageEnd = scrollPosition >= scrollLimit - 2;
     const section = atPageEnd
       ? sections.at(-1)
       : sections.findLast((item) => item.getBoundingClientRect().top <= guide);
@@ -79,6 +85,7 @@
 
   window.addEventListener('scroll', scheduleNavigation, { passive: true });
   window.addEventListener('resize', scheduleNavigation, { passive: true });
+  new ResizeObserver(scheduleNavigation).observe(document.body);
   syncNavigation();
 
   function configureMotion() {
@@ -465,6 +472,8 @@
     const section = document.getElementById(link.hash.slice(1));
     const smooth = section && lenis && !shouldReduceMotion();
     const returnsHome = section?.id === 'hero';
+    const pointerArrival = event.detail > 0;
+    if (!smooth) section?.toggleAttribute('data-pointer-arrival', pointerArrival);
 
     if (compactNavigation.matches && siteNav.contains(link)) {
       if (smooth && siteNav.hasAttribute('data-highlight') && link.getAttribute('aria-current') !== 'location') {
@@ -502,6 +511,7 @@
           if (sectionArrival !== arrival) return;
           sectionArrival = undefined;
           section.tabIndex = -1;
+          section.toggleAttribute('data-pointer-arrival', pointerArrival);
           section.focus({ preventScroll: true });
           if (returnsHome) {
             playPageIntro();
