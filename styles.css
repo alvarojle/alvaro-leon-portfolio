@@ -920,13 +920,16 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 3px 12px #25346917;
   font-size: 1.25rem;
   line-height: 1;
-  transition: background-color 180ms var(--arrive);
+  transition: background-color 180ms var(--arrive), opacity 180ms ease,
+    transform 180ms var(--arrive), visibility 0s;
+}
+.back-to-top[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition-delay: 0s, 0s, 0s, 180ms;
 }
 .back-to-top:is(:hover, :focus-visible) { background: #e9eeff; }
-[data-full-motion] .back-to-top:not([hidden]) {
-  --arrival-offset: 6px;
-  animation: reveal-content 220ms var(--arrive) both;
-}
 @media (max-width: 920px) {
   .footer { padding-block-end: max(72px, calc(env(safe-area-inset-bottom) + 58px)); }
 }

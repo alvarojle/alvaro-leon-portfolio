@@ -58,7 +58,7 @@
   function syncNavigation() {
     navFrame = 0;
     const guide = window.innerHeight * .32;
-    backToTop.toggleAttribute('hidden', hero.getBoundingClientRect().bottom > guide);
+    backToTop.inert = hero.getBoundingClientRect().bottom > guide;
     const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const section = atPageEnd
       ? sections.at(-1)
