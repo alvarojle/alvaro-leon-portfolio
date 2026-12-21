@@ -934,6 +934,13 @@ img { display: block; max-width: 100%; }
   mask-image: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   pointer-events: none;
 }
+[data-full-motion] .back-to-top[data-progress-complete]::before {
+  animation: progress-ring-pulse 360ms ease-out;
+}
+@keyframes progress-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.075); opacity: .68; }
+}
 .back-to-top[inert] {
   visibility: hidden;
   opacity: 0;

@@ -60,12 +60,13 @@
     const guide = window.innerHeight * .32;
     const scrollLimit = document.documentElement.scrollHeight - window.innerHeight;
     const scrollPosition = window.scrollY;
+    const atPageEnd = scrollPosition >= scrollLimit - 2;
     backToTop.inert = hero.getBoundingClientRect().bottom > guide;
+    backToTop.toggleAttribute('data-progress-complete', !backToTop.inert && atPageEnd);
     if (!backToTop.inert) {
-      const progress = Math.min(1, Math.max(0, scrollPosition / Math.max(1, scrollLimit)));
+      const progress = atPageEnd ? 1 : Math.max(0, scrollPosition / Math.max(1, scrollLimit));
       backToTop.style.setProperty('--page-progress', (progress * 100).toFixed(2) + '%');
     }
-    const atPageEnd = scrollPosition >= scrollLimit - 2;
     const section = atPageEnd
       ? sections.at(-1)
       : sections.findLast((item) => item.getBoundingClientRect().top <= guide);
